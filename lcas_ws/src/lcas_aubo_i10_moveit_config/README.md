@@ -16,7 +16,7 @@ robotics research and education using MoveIt 2 C++ APIs.
 | inspect_model.cpp | Self-collision checking | PASS |
 | inspect_model.cpp | Randomized ACM regression | PASS |
 | test_ik.cpp | KDL inverse kinematics | PASS |
-| test_planning.cpp | OMPL RRT-Connect | Pending qualification |
+| test_planning.cpp | OMPL RRT-Connect | PASS |
 
 ## Verified results
 
@@ -88,8 +88,56 @@ followed by --ros-args --params-file <parameter-file>.
 
 ## Next steps
 
-1. OMPL geometric path planning.
+1. OMPL geometric path planning — PASS (initial case).
 2. Trajectory time parameterization.
 3. Mock trajectory execution.
 4. RViz visualization.
 5. MoveIt Servo and online control.
+
+
+## M1.4 — OMPL geometric planning qualification
+
+Verified on Jetson AGX Orin, December 4, 2026.
+
+- Planner: geometric::RRTConnect.
+- Start: [0, 0, 0, 0, 0, 0] rad.
+- Goal: [0, -0.3, 1.0, 0.2, 1.0, 0] rad.
+- Planning budget: 5 seconds.
+- Measured planning time: 2123.89 ms.
+- Waypoints: 35.
+- Independently validated path states: 103/103.
+- Maximum interpolation increment per joint: 0.01 rad.
+- Joint-space path length: 1.45936 rad.
+- Start error: 0 rad.
+- Maximum goal error: 8.51412e-05 rad.
+- Sampled collisions: 0.
+- Joint bounds violations: 0.
+- Result: PASS.
+
+### Reproduce
+
+After generating the URDF and building the overlay
+as described above:
+
+    PKG=src/lcas_aubo_i10_moveit_config
+
+Generate the ROS parameter file:
+
+    python3 -c 'import yaml; from pathlib import Path; p=Path("src/lcas_aubo_i10_moveit_config/config/ompl_planning.yaml"); Path("/tmp/lcas_planning_params.yaml").write_text(yaml.safe_dump({"lcas_planning_test":{"ros__parameters":{"ompl":yaml.safe_load(p.read_text())}}}))'
+
+Run:
+
+    ros2 run lcas_aubo_i10_moveit_config test_planning \
+        /tmp/aubo_i10_inspect.urdf \
+        "$PKG/config/aubo_i10.srdf" \
+        --ros-args --params-file /tmp/lcas_planning_params.yaml
+
+### Limitations
+
+- Single planning problem and stochastic planner run.
+- Provisional self-collision matrix.
+- No external obstacles or payload geometry.
+- Discrete collision validation, not continuous certification.
+- Planning volume warning observed.
+- Time parameterization remains pending.
+- No physical robot commands issued.

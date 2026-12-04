@@ -38,4 +38,17 @@ install(TARGETS test_ik
   DESTINATION lib/${PROJECT_NAME}
 )
 
+
+add_executable(test_planning src/test_planning.cpp)
+
+ament_target_dependencies(test_planning
+  rclcpp
+  moveit_core
+  moveit_ros_planning
+)
+
+install(TARGETS test_planning
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()
