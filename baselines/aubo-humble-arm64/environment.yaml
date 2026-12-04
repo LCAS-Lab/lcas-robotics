@@ -1,0 +1,23 @@
+historical_container:
+  image: lcas-aubo-ros2:humble-arm64
+  image_id: sha256:ae21348e9864d00cc72717292a01046ce3dd9fcb4bd0176b48dc2afd012202f1
+  created: "2026-12-02T16:12:31.53570247-06:00"
+  embedded_driver_revision: unknown
+  base_reference_from_original_dockerfile: ros:humble-ros-base-jammy@sha256:a18afd4a42ad603579d03b9012385dfeaf2e848423f0a6c41699766e7849c86c
+qualified_legacy_workspace:
+  date: "2026-12-03"
+  driver_repository: https://github.com/LCAS-Lab/aubo_ros2_driver
+  driver_commit: cc6158da0cd224f5bf6a5b96f0e9012e8d6ff371
+  description_submodule: e094857c2918d9d6f5c4341dcb8f63e8f30d5215
+  sdk: 0.24.1-rc.3-Linux_aarch64+318754d
+  sdk_sha256: ae4156094e278d18f412c27e3c90eee45b57e7f01abc39addc6206e330d8f0c1
+  robot: AUBO i10
+  controller_version_code: 32001
+  host: Jetson AGX Orin 64GB
+  architecture: arm64
+  os: Ubuntu 22.04.5 LTS
+  ros: humble
+  hard_realtime_verified: false
+reproduction_candidate:
+  tag: lcas-aubo-baseline:humble-arm64-candidate
+  status: not_built_or_qualified

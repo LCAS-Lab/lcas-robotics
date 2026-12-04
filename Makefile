@@ -11,7 +11,11 @@ help:
 	  '  make image        Build LCAS extension of local foundation' \
 	  '  make verify       Isolated ROS package and GPU smoke checks' \
 	  '  make shell        Open isolated development shell' \
-	  '  make fetch-vendor Fetch pinned AUBO source (no build or launch)'
+	  '  make fetch-vendor Fetch pinned AUBO source (no build or launch)' \
+	  '  make aubo-inspect Inspect original AUBO image identity' \
+	  '  make aubo-image   Build independent legacy AUBO candidate' \
+	  '  make aubo-verify  Isolated AUBO candidate smoke checks' \
+	  '  make aubo-shell   Open isolated AUBO candidate shell'
 
 check:
 	@for f in scripts/*.sh; do bash -n "$$f" || exit; done
@@ -37,3 +41,19 @@ verify:
 
 shell:
 	@bash scripts/docker.sh shell
+
+.PHONY: aubo-inspect aubo-image aubo-build aubo-verify aubo-shell
+
+aubo-inspect:
+	@bash scripts/aubo-baseline.sh inspect
+
+aubo-image:
+	@bash scripts/aubo-baseline.sh image
+
+aubo-build: aubo-image
+
+aubo-verify:
+	@bash scripts/aubo-baseline.sh verify
+
+aubo-shell:
+	@bash scripts/aubo-baseline.sh shell
