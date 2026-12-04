@@ -1,2 +1,39 @@
 # lcas-robotics
+
 Modular robotics research platform integrating ROS 2, NVIDIA Isaac ROS, MoveIt 2, robot hardware, simulation, perception, and advanced motion control.
+
+**Status: M0 — development backbone.** No integrated Docker image, GPU runtime, or physical robot operation has been qualified yet. The previously qualified AUBO driver environment remains independent.
+
+## Architecture
+
+- Docker foundation: NVIDIA Isaac ROS 3.2 / ROS 2 Humble (candidate pending host qualification).
+- Vendor underlay: independently cloned, pinned third-party ROS packages.
+- LCAS overlay: laboratory-owned ROS packages, configurations, and experiments.
+
+See [architecture](docs/ARCHITECTURE.md), [roadmap](docs/ROADMAP.md), and [Docker instructions](docker/README.md).
+
+## First steps (Linux host)
+
+```bash
+git clone https://github.com/LCAS-Lab/lcas-robotics.git
+cd lcas-robotics
+make help
+make check
+make host-check
+```
+
+After reviewing the host report against NVIDIA's Isaac ROS 3.2 requirements, install the host prerequisites listed in the Docker instructions if missing. Then run each step separately:
+
+```bash
+make fetch-isaac
+make base
+make image
+make verify
+make shell
+```
+
+These targets do not launch robot drivers or execute motion. The development shell has no external network by default. The candidate image must be qualified on Jetson before adding the vendor driver.
+
+Later, `make fetch-vendor` retrieves the pinned AUBO source without building or launching it. No new Git submodules are used by this integration repository. Vendor-internal submodules remain governed by their upstream repositories.
+
+Public repository: do not commit SDK binaries, credentials, private research, or raw experimental data. Review third-party licensing before redistribution. No project-wide license is selected at this stage.
