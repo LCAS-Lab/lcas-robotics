@@ -30,43 +30,13 @@ case "${1:-}" in
     git -C "$src" archive HEAD | tar -xf - -C "$context/src"
     git -C "$src/aubo_description" archive HEAD | tar -xf - -C "$context/src/aubo_description"
     # Fail closed for unresolved LFS pointer files rather than silently building invalid assets.
-    if grep -rlI '^version https://git-lfs.github.com/spec/v1
+    if grep -rlIxF 'version https://git-lfs.github.com/spec/v1' "$context/src" > "$context/lfs-pointers.txt"; then
       echo 'LFS pointers in exported source: inspect and qualify an LFS-aware export.' >&2; exit 1
+    else
+      rc=$?
+      [[ "$rc" == 1 ]] || { echo 'LFS pointer scan failed.' >&2; exit 1; }
     fi
     rm -f "$context/lfs-pointers.txt"
-    cp -- "$sdk" "$context/sdk.zip"
-    cp "$root/docker/Dockerfile.aubo" "$context/Dockerfile"
-    docker build --platform linux/arm64 -t "$candidate" "$context"
-    docker image inspect "$candidate" --format '{{.Id}}'
-    ;;
-  verify|shell)
-    docker image inspect "$candidate" >/dev/null
-    args=(--rm --network none -e ROS_LOCALHOST_ONLY=1 -e ROS_DOMAIN_ID=72 --entrypoint /bin/bash)
-    if [[ "$1" == verify ]]; then
-      docker run "${args[@]}" "$candidate" -c '
-        set -eo pipefail
-        source /opt/ros/humble/setup.bash
-        source /ws/install/local_setup.bash
-        for p in aubo_description aubo_dashboard_msgs aubo_msgs aubo_ros2_driver; do
-          prefix="$(ros2 pkg prefix "$p")"
-          [[ "$prefix" == "/ws/install/$p" ]]
-          echo "$p: $prefix"
-        done
-        ros2 pkg executables aubo_ros2_driver
-        links="$(ldd /ws/install/aubo_ros2_driver/lib/libaubo_robot_driver_plugin.so)"
-        printf "%s\n" "$links"
-        if grep -q "not found" <<< "$links"; then exit 1; fi
-        echo "Package and shared library smoke checks passed; no robot operation performed."
-      '
-    else
-      docker run "${args[@]}" -it "$candidate" -c 'source /opt/ros/humble/setup.bash && source /ws/install/local_setup.bash && exec bash --noprofile --norc -i'
-    fi
-    ;;
-  *) echo "Usage: $0 inspect|image|verify|shell" >&2; exit 2 ;;
-esac
- "$context/src" > "$context/lfs-pointers.txt"; then
-      echo 'LFS pointers in exported source: inspect and qualify an LFS-aware export.' >&2; exit 1
-    fi
     cp -- "$sdk" "$context/sdk.zip"
     cp "$root/docker/Dockerfile.aubo" "$context/Dockerfile"
     docker build --platform linux/arm64 -t "$candidate" "$context"
