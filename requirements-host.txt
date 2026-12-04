@@ -1,0 +1,2 @@
+vcstool==0.3.0
+PyYAML==6.0.4

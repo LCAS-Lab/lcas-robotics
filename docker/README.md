@@ -4,7 +4,7 @@ Candidate: Isaac ROS release-3.2, Ubuntu 22.04 / ROS 2 Humble. Native aarch64 (J
 
 ## Host prerequisites
 
-Linux, Git, Git LFS, Python 3 with PyYAML, vcstool, GNU Make, Docker with NVIDIA Container Toolkit/runtime, enough disk space, and access to the upstream registries and apt repositories. On Ubuntu, Git LFS and vcstool can be installed using the appropriate configured apt repositories. Verify actual JetPack/L4T compatibility first: [NVIDIA Isaac ROS 3.2 setup](https://nvidia-isaac-ros.github.io/v/release-3.2/getting_started/index.html).
+Linux, Git, Git LFS, Python 3 with PyYAML, vcstool, GNU Make, Docker with NVIDIA Container Toolkit/runtime, enough disk space, and access to the upstream registries and apt repositories. Follow [host setup](../docs/HOST_SETUP.md) for Git LFS and the pinned user-local Python environment (vcstool and PyYAML). Verify actual JetPack/L4T compatibility first: [NVIDIA Isaac ROS 3.2 setup](https://nvidia-isaac-ros.github.io/v/release-3.2/getting_started/index.html).
 
 ## Build in stages
 

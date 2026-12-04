@@ -1,11 +1,12 @@
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
-.PHONY: help check host-check fetch-isaac fetch-vendor base image verify shell
+.PHONY: help check host-check setup-host fetch-isaac fetch-vendor base image verify shell
 
 help:
 	@printf '%s\n' 'LCAS Robotics — M0 backbone' \
 	  '  make check        Syntax-check local scripts (no Docker)' \
 	  '  make host-check   Read-only Linux / Jetson host inventory' \
+	  '  make setup-host   Install pinned Python host tools into user venv' \
 	  '  make fetch-isaac  Fetch pinned NVIDIA build tooling' \
 	  '  make base         Build official Isaac ROS foundation' \
 	  '  make image        Build LCAS extension of local foundation' \
@@ -57,3 +58,6 @@ aubo-verify:
 
 aubo-shell:
 	@bash scripts/aubo-baseline.sh shell
+
+setup-host:
+	@bash scripts/setup-host.sh

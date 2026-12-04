@@ -22,7 +22,14 @@ make check
 make host-check
 ```
 
-After reviewing the host report against NVIDIA's Isaac ROS 3.2 requirements, install the host prerequisites listed in the Docker instructions if missing. Then run each step separately:
+After reviewing the host report against NVIDIA's Isaac ROS 3.2 requirements, follow [host setup](docs/HOST_SETUP.md) to install missing system prerequisites and create the pinned host Python environment. The following commands assume those prerequisites are installed:
+
+```bash
+make setup-host
+source ~/.venvs/lcas-tools/bin/activate
+```
+
+Activate the environment again in each new terminal before running source-fetch commands. Then run each step separately:
 
 ```bash
 make fetch-isaac
