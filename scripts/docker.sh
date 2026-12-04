@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+machine="$(uname -m)"
+case "$machine" in
+  aarch64) arch=arm64 ;;
+  x86_64) arch=amd64 ;;
+  *) echo "Unsupported native architecture: $machine" >&2; exit 2 ;;
+esac
+base="lcas-isaac-base:3.2-$arch"
+image="lcas-robotics:isaac-3.2-$arch"
+common="$root/vendor_ws/src/isaac_ros_common"
+command -v docker >/dev/null
+case "${1:-}" in
+  base)
+    [[ -f "$common/scripts/build_image_layers.sh" ]] || { echo 'Run make fetch-isaac first.' >&2; exit 1; }
+    [[ "$(git -C "$common" rev-parse HEAD)" == fcf4d9e17f8f0a7f47f1d22d6a18421ce3768c01 ]] || { echo 'Unexpected Isaac ROS revision.' >&2; exit 1; }
+    [[ -z "$(git -C "$common" status --porcelain)" ]] || { echo 'Isaac ROS checkout is dirty.' >&2; exit 1; }
+    [[ ! -e "$HOME/.isaac_ros_common-config" && ! -e "$common/scripts/.isaac_ros_common-config" ]] || { echo 'Review existing Isaac ROS build configuration before proceeding.' >&2; exit 1; }
+    bash "$common/scripts/build_image_layers.sh" --image_key "$machine.ros2_humble" --image_name "$base"
+    docker image inspect "$base" --format '{{.Id}}'
+    ;;
+  image)
+    docker image inspect "$base" >/dev/null || { echo 'Run make base first.' >&2; exit 1; }
+    docker build --pull=false --build-arg "BASE_IMAGE=$base" -f "$root/docker/Dockerfile.lcas" -t "$image" "$root/docker"
+    docker image inspect "$image" --format '{{.Id}}'
+    ;;
+  verify|shell)
+    docker image inspect "$image" >/dev/null || { echo 'Run make image first.' >&2; exit 1; }
+    args=(--rm --network none --runtime nvidia --user "$(id -u):$(id -g)" -e HOME=/tmp -e ROS_HOME=/tmp/.ros -e ROS_LOCALHOST_ONLY=1 -e ROS_DOMAIN_ID=72 -e NVIDIA_DRIVER_CAPABILITIES=all)
+    if [[ "$arch" == arm64 ]]; then
+      args+=(-e NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all,nvidia.com/pva=all)
+    else
+      args+=(-e NVIDIA_VISIBLE_DEVICES=all)
+    fi
+    if [[ "$1" == verify ]]; then
+      docker run "${args[@]}" --entrypoint /bin/bash "$image" -c '
+        set -eo pipefail
+        source /opt/ros/humble/setup.bash
+        for p in moveit_ros_move_group moveit_servo controller_manager joint_trajectory_controller rviz2; do ros2 pkg prefix "$p"; done
+        python3 -c "import ctypes as c; d=c.CDLL(\"libcuda.so.1\"); n=c.c_int(); rc=d.cuInit(0); assert rc==0, rc; rc=d.cuDeviceGetCount(c.byref(n)); assert rc==0 and n.value>0, (rc,n.value); print(\"CUDA device count:\",n.value)"
+        echo "ROS package discovery and CUDA smoke checks passed."
+      '
+    else
+      docker run "${args[@]}" -it -v "$root:/workspaces/lcas" -w /workspaces/lcas --entrypoint /bin/bash "$image" -c 'source /opt/ros/humble/setup.bash && exec bash --noprofile --norc -i'
+    fi
+    ;;
+  *) echo "Usage: $0 base|image|verify|shell" >&2; exit 2 ;;
+esac

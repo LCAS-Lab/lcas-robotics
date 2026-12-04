@@ -1,0 +1,5 @@
+repositories:
+  isaac_ros_common:
+    type: git
+    url: https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_common.git
+    version: fcf4d9e17f8f0a7f47f1d22d6a18421ce3768c01

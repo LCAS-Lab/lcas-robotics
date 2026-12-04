@@ -1,0 +1,14 @@
+# LCAS extension; the official Isaac ROS base is built separately.
+# No SDK binaries, robot credentials, or laboratory source are baked in.
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    python3-vcstool \
+    python3-colcon-common-extensions \
+    ros-humble-ros2-controllers \
+    ros-humble-rviz2 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspaces/lcas

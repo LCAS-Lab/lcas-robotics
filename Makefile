@@ -1,0 +1,39 @@
+SHELL := /bin/bash
+.DEFAULT_GOAL := help
+.PHONY: help check host-check fetch-isaac fetch-vendor base image verify shell
+
+help:
+	@printf '%s\n' 'LCAS Robotics — M0 backbone' \
+	  '  make check        Syntax-check local scripts (no Docker)' \
+	  '  make host-check   Read-only Linux / Jetson host inventory' \
+	  '  make fetch-isaac  Fetch pinned NVIDIA build tooling' \
+	  '  make base         Build official Isaac ROS foundation' \
+	  '  make image        Build LCAS extension of local foundation' \
+	  '  make verify       Isolated ROS package and GPU smoke checks' \
+	  '  make shell        Open isolated development shell' \
+	  '  make fetch-vendor Fetch pinned AUBO source (no build or launch)'
+
+check:
+	@for f in scripts/*.sh; do bash -n "$$f" || exit; done
+	@echo 'Shell syntax checks passed (not a runtime qualification).'
+
+host-check:
+	@bash scripts/host-check.sh
+
+fetch-isaac:
+	@bash scripts/fetch.sh isaac
+
+fetch-vendor:
+	@bash scripts/fetch.sh vendor
+
+base:
+	@bash scripts/docker.sh base
+
+image:
+	@bash scripts/docker.sh image
+
+verify:
+	@bash scripts/docker.sh verify
+
+shell:
+	@bash scripts/docker.sh shell

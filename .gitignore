@@ -1,0 +1,31 @@
+# Independently managed third-party source trees (no nested Git tracking)
+/vendor_ws/src/*
+!/vendor_ws/src/README.md
+# ROS workspaces
+/vendor_ws/build/
+/vendor_ws/install/
+/vendor_ws/log/
+/lcas_ws/build/
+/lcas_ws/install/
+/lcas_ws/log/
+# Local artifacts and private material
+/outputs/
+/data/
+/bags/
+/evidence/
+/.local/
+*.bag
+*.db3
+*.mcap
+*.tar
+*.tar.gz
+*.zip
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/

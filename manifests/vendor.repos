@@ -1,0 +1,5 @@
+repositories:
+  aubo_ros2_driver:
+    type: git
+    url: https://github.com/LCAS-Lab/aubo_ros2_driver.git
+    version: cc6158da0cd224f5bf6a5b96f0e9012e8d6ff371
