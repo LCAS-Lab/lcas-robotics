@@ -14,6 +14,7 @@ make fetch-vendor
 export AUBO_SDK_ARCHIVE="$HOME/Works/aubo-sdk-cache/aubo_sdk-0.24.1-rc.3-Linux_aarch64+318754d.zip"
 make aubo-image
 make aubo-verify
+make aubo-test-mock
 make aubo-shell
 ```
 
@@ -22,3 +23,7 @@ On a fresh machine obtain the same SDK from the authorized vendor distribution a
 The base reference, SDK archive and source revisions are pinned; apt/rosdep versions are not locked. The candidate is not a bit-identical rebuild or a qualified replacement. Actual base availability, dependency resolution, build, package/ELF smoke checks, mock motion, and hardware regression remain separate gates. Verification and shell are network-isolated; neither launches a driver or issues robot commands.
 
 See [qualification](QUALIFICATION.md) and [environment record](environment.yaml).
+
+## Mock regression
+
+`make aubo-test-mock` starts a fresh network-isolated candidate container with no robot devices or host networking. It generates a separate mock URDF, checks the live hardware class and interfaces, starts the two controllers, sends a 0.1 rad J1 mock action from the zero state, and checks the endpoint by joint name. It does not require ros2controlcli and does not modify vendor sources or the image. The automated wrapper requires its own Jetson execution before being marked passed. The legacy vendor fake-hardware argument does not select the mock plugin; the test explicitly replaces it. The test is not a physical dynamics or real-time test.

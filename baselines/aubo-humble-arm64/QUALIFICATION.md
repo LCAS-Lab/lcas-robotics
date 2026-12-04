@@ -15,3 +15,16 @@ Reported in the project handoff, not re-executed by this repository.
 | Mean amplitude reproduction | 99.96% |
 
 Delay origins are unresolved. Hard real-time operation, coordinated multi-joint motion and comprehensive safety qualification were not demonstrated. The standalone candidate is not yet qualified. Package discovery and dynamic linkage checks do not establish motion equivalence; mock and operator-approved physical regression tests are required before physical motion.
+
+## December 4, 2026 — reconstructed candidate, manual functional test
+
+Operator-provided terminal evidence on Jetson, repository revision `087083d`:
+
+- Candidate image ID: `sha256:95f69acd8b2b397b75cc612c7ae1aef069e9d1b93aaeece27dbd806d5e2588e9` (before any CLI dependency change).
+- Build: 239.3 s; four ROS packages discovered; SDK resolved at `/opt/aubo-sdk/lib/libaubo_sdk.so`; no missing libraries reported.
+- Active `mock_components/GenericSystem` confirmed by controller manager service. All 12 command and 12 state interfaces available; configured update rate 200 Hz.
+- Both joint state broadcaster and joint trajectory controller active. Six position interfaces claimed. FollowJointTrajectory action available.
+- Manual four-second J1 goal of 0.1 rad, other five joints zero: accepted, SUCCEEDED, error_code=0. Final positions matched target at printed precision, velocities all zero.
+- Observations: `ros2controlcli` absent, one lost-message notice on each sampled CLI echo, effort NaN (not provided), FIFO RT scheduling unavailable, deprecated direct robot-description parameter. No timing distribution or physical motion tested.
+
+The manual mock functional test passed. The new automated wrapper is pending execution; physical regression of this image is pending. No hard real-time or physical tracking claim follows from mock position mirroring.

@@ -16,7 +16,8 @@ help:
 	  '  make aubo-inspect Inspect original AUBO image identity' \
 	  '  make aubo-image   Build independent legacy AUBO candidate' \
 	  '  make aubo-verify  Isolated AUBO candidate smoke checks' \
-	  '  make aubo-shell   Open isolated AUBO candidate shell'
+	  '  make aubo-shell   Open isolated AUBO candidate shell' \
+	  '  make aubo-test-mock Run isolated mock trajectory regression'
 
 check:
 	@for f in scripts/*.sh; do bash -n "$$f" || exit; done
@@ -61,3 +62,7 @@ aubo-shell:
 
 setup-host:
 	@bash scripts/setup-host.sh
+
+.PHONY: aubo-test-mock
+aubo-test-mock:
+	@bash scripts/aubo-test-mock.sh
