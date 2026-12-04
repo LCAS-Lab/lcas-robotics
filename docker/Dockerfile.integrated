@@ -1,0 +1,42 @@
+# Integrated AUBO vendor underlay on the LCAS Isaac ROS foundation.
+ARG BASE_IMAGE=lcas-robotics:isaac-3.2-arm64
+FROM ${BASE_IMAGE}
+USER root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Yarn is not required for the AUBO vendor underlay.
+# Disable inherited repository: NO_PUBKEY 62D54FD4003F6525.
+RUN mv /etc/apt/sources.list.d/yarn.list        /etc/apt/sources.list.d/yarn.list.disabled
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential cmake git curl unzip file libcap2-bin libboost-dev \
+    python3-rosdep python3-colcon-common-extensions ros-humble-ros2controlcli \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /ws
+COPY src/ /ws/src/aubo_ros2_driver/
+COPY sdk.zip /tmp/aubo-sdk.zip
+RUN echo 'ae4156094e278d18f412c27e3c90eee45b57e7f01abc39addc6206e330d8f0c1  /tmp/aubo-sdk.zip' | sha256sum -c - \
+    && unzip -q /tmp/aubo-sdk.zip -d /opt \
+    && mv /opt/aubo_sdk-0.24.1-rc.3-Linux_aarch64+318754d /opt/aubo-sdk \
+    && rm /tmp/aubo-sdk.zip \
+    && test -d /opt/aubo-sdk/lib/cmake/aubo_sdk
+RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi \
+    && rosdep update --rosdistro humble \
+    && apt-get update \
+    && rosdep install --from-paths src/aubo_ros2_driver/{aubo_description,aubo_dashboard_msgs,aubo_msgs,aubo_ros2_driver} \
+       --ignore-src --rosdistro humble --skip-keys="docker.io" -y \
+    && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -s /bin/bash developer && chown -R developer:developer /ws
+ENV LD_LIBRARY_PATH=/opt/aubo-sdk/lib:${LD_LIBRARY_PATH}
+USER developer
+RUN source /opt/ros/humble/setup.bash && \
+    CMAKE_BUILD_PARALLEL_LEVEL=4 colcon build \
+      --base-paths src/aubo_ros2_driver \
+      --packages-select aubo_dashboard_msgs aubo_description aubo_msgs aubo_ros2_driver \
+      --parallel-workers 2 \
+      --cmake-args -DCMAKE_BUILD_TYPE=Release -DFETCHCONTENT_SOURCE_DIR_AUBO_SDK=/opt/aubo-sdk
+RUN printf '%s\n' 'source /opt/ros/humble/setup.bash' 'source /ws/install/local_setup.bash' >> ~/.bashrc
+LABEL org.opencontainers.image.description="Unqualified LCAS AUBO and Isaac ROS integration candidate" \
+      org.opencontainers.image.revision="cc6158da0cd224f5bf6a5b96f0e9012e8d6ff371"
+CMD ["bash"]

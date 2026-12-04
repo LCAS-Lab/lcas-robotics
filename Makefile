@@ -3,7 +3,7 @@ SHELL := /bin/bash
 .PHONY: help check host-check setup-host fetch-isaac fetch-vendor base image verify shell
 
 help:
-	@printf '%s\n' 'LCAS Robotics — M0 backbone' \
+	@printf '%s\n' 'LCAS Robotics — M1 integration' \
 	  '  make check        Syntax-check local scripts (no Docker)' \
 	  '  make host-check   Read-only Linux / Jetson host inventory' \
 	  '  make setup-host   Install pinned Python host tools into user venv' \
@@ -17,7 +17,11 @@ help:
 	  '  make aubo-image   Build independent legacy AUBO candidate' \
 	  '  make aubo-verify  Isolated AUBO candidate smoke checks' \
 	  '  make aubo-shell   Open isolated AUBO candidate shell' \
-	  '  make aubo-test-mock Run isolated mock trajectory regression'
+	  '  make aubo-test-mock Run isolated mock trajectory regression' \
+	  '  make integrated-image Build AUBO on Isaac ROS foundation' \
+	  '  make integrated-verify Verify AUBO, MoveIt and CUDA' \
+	  '  make integrated-test-mock Run integrated mock regression' \
+	  '  make integrated-shell Open integrated development shell'
 
 check:
 	@for f in scripts/*.sh; do bash -n "$$f" || exit; done
@@ -66,3 +70,19 @@ setup-host:
 .PHONY: aubo-test-mock
 aubo-test-mock:
 	@bash scripts/aubo-test-mock.sh
+
+.PHONY: integrated-image
+
+integrated-image:
+	@bash scripts/aubo-baseline.sh integrated-image
+
+.PHONY: integrated-verify integrated-test-mock integrated-shell
+
+integrated-verify:
+	@bash scripts/docker.sh integrated-verify
+
+integrated-test-mock:
+	@bash scripts/aubo-test-mock.sh integrated
+
+integrated-shell:
+	@bash scripts/docker.sh integrated-shell

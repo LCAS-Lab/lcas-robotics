@@ -1,17 +1,34 @@
 # Qualification roadmap
 
-M0 — Integration backbone (current): repository structure, dependency policy, pinned manifests, host inventory, and staged Docker build scripts.
+## M0 — Independent reference environments
 
-M1 — Isaac ROS environment: verify JetPack/L4T compatibility, official foundation, custom layer, ROS package availability and GPU runtime; capture image and package evidence.
+- Repository and Docker backbone.
+- Standalone AUBO environment.
+- Isaac ROS foundation.
+- Host and GPU configuration.
 
-M2 — Vendor underlay: import the qualified AUBO commit, validate SDK compatibility, selectively build, repeat mock and driver qualification. Verify i10 URDF/SRDF, joint limits, kinematics and self-collision configuration.
+## M1 — AUBO and MoveIt 2 integration
 
-M3 — LCAS overlay: minimal bring-up and MoveIt configuration packages; independent builds; mock trajectory execution.
+- M1.0: Baseline inventory and documentation — PASS.
+- M1.1: Integrated Docker image — PASS.
+- M1.2: Integrated functional regression — PASS.
+- M1.3: AUBO i10 MoveIt configuration — Next.
+- M1.4: OMPL motion planning.
+- M1.5: Mock trajectory execution and RViz.
+- M1.6: MoveIt Servo and online control investigation.
 
-M4 — Motion planning: OMPL baseline, Cartesian planning, coordinated motion and cuMotion evaluation; physical execution only after mock and operator gates.
+## Future research milestones
 
-M5 — Online motion control: command replacement, timeouts, arbitration, Servo compatibility, tracking response and jitter. No hard real-time claims without evidence.
+- Physics simulation and hardware regression.
+- GPU-accelerated motion planning and cuMotion.
+- Online trajectory generation and command arbitration.
+- Real-time performance qualification.
+- MPC and MPPI.
+- Perception-driven manipulation and visual servoing.
 
-M6 — Perception-driven manipulation and research interfaces: GPU perception, visual servoing, simulation/hardware parity, MPC/MPPI and learning-based approaches.
+## Validation policy
 
-Each milestone must record its configuration, test results and unresolved limitations before proceeding. Public baseline code and unpublished research must remain separate.
+Mock hardware, physics simulation, then physical hardware.
+Physical motion requires separate operator approval.
+Each milestone records its configuration, evidence,
+test results and unresolved limitations.

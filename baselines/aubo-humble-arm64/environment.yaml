@@ -20,4 +20,7 @@ qualified_legacy_workspace:
   hard_realtime_verified: false
 reproduction_candidate:
   tag: lcas-aubo-baseline:humble-arm64-candidate
-  status: not_built_or_qualified
+  image_id: sha256:95f69acd8b2b397b75cc612c7ae1aef069e9d1b93aaeece27dbd806d5e2588e9
+  status: mock_functional_regression_passed
+  physical_regression: pending
+  hard_realtime_verified: false

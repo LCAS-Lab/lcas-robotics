@@ -1,7 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-candidate=lcas-aubo-baseline:humble-arm64-candidate
+case "${1:-standalone}" in
+  standalone)
+    candidate=lcas-aubo-baseline:humble-arm64-candidate ;;
+  integrated)
+    candidate=lcas-robotics:aubo-isaac-3.2-arm64-candidate ;;
+  *)
+    echo "Usage: $0 [standalone|integrated]" >&2
+    exit 2 ;;
+esac
 image_id="$(docker image inspect "$candidate" --format '{{.Id}}')"
 printf 'Mock candidate image: %s\n' "$image_id"
 docker run --rm --network none --cap-drop ALL --security-opt no-new-privileges \

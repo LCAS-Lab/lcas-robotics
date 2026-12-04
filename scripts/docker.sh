@@ -9,6 +9,19 @@ case "$machine" in
 esac
 base="lcas-isaac-base:3.2-$arch"
 image="lcas-robotics:isaac-3.2-$arch"
+integrated=0
+
+case "${1:-}" in
+  integrated-verify|integrated-shell)
+    [[ "$arch" == arm64 ]] || {
+      echo "Integrated candidate requires ARM64." >&2
+      exit 1
+    }
+    image=lcas-robotics:aubo-isaac-3.2-arm64-candidate
+    integrated=1
+    set -- "${1#integrated-}"
+    ;;
+esac
 common="$root/vendor_ws/src/isaac_ros_common"
 command -v docker >/dev/null
 case "${1:-}" in
@@ -28,6 +41,7 @@ case "${1:-}" in
   verify|shell)
     docker image inspect "$image" >/dev/null || { echo 'Run make image first.' >&2; exit 1; }
     args=(--rm --network none --runtime nvidia --user "$(id -u):$(id -g)" -e HOME=/tmp -e ROS_HOME=/tmp/.ros -e ROS_LOCALHOST_ONLY=1 -e ROS_DOMAIN_ID=72 -e NVIDIA_DRIVER_CAPABILITIES=all)
+    args+=(-e LCAS_INTEGRATED="$integrated")
     if [[ "$arch" == arm64 ]]; then
       args+=(-e NVIDIA_VISIBLE_DEVICES=nvidia.com/gpu=all,nvidia.com/pva=all)
     else
@@ -37,13 +51,34 @@ case "${1:-}" in
       docker run "${args[@]}" --entrypoint /bin/bash "$image" -c '
         set -eo pipefail
         source /opt/ros/humble/setup.bash
+
+        if [[ "$LCAS_INTEGRATED" == 1 ]]; then
+          source /ws/install/local_setup.bash
+
+          for p in aubo_description aubo_dashboard_msgs aubo_msgs aubo_ros2_driver; do
+            prefix="$(ros2 pkg prefix "$p")"
+            [[ "$prefix" == "/ws/install/$p" ]]
+            echo "$p: $prefix"
+          done
+
+          links="$(ldd /ws/install/aubo_ros2_driver/lib/libaubo_robot_driver_plugin.so)"
+          printf "%s\\n" "$links"
+
+          if grep -q "not found" <<< "$links"; then
+            exit 1
+          fi
+
+          grep -Fq "/opt/aubo-sdk/lib/libaubo_sdk.so" <<< "$links"
+          echo "PASS: AUBO package and SDK linkage checks"
+        fi
+
         for p in moveit_ros_move_group moveit_servo controller_manager joint_trajectory_controller rviz2; do ros2 pkg prefix "$p"; done
         python3 -c "import ctypes as c; d=c.CDLL(\"libcuda.so.1\"); n=c.c_int(); rc=d.cuInit(0); assert rc==0, rc; rc=d.cuDeviceGetCount(c.byref(n)); assert rc==0 and n.value>0, (rc,n.value); print(\"CUDA device count:\",n.value)"
         echo "ROS package discovery and CUDA smoke checks passed."
       '
     else
-      docker run "${args[@]}" -it -v "$root:/workspaces/lcas" -w /workspaces/lcas --entrypoint /bin/bash "$image" -c 'source /opt/ros/humble/setup.bash && exec bash --noprofile --norc -i'
+      docker run "${args[@]}" -it -v "$root:/workspaces/lcas" -w /workspaces/lcas --entrypoint /bin/bash "$image" -c 'source /opt/ros/humble/setup.bash && { [[ "$LCAS_INTEGRATED" == 0 ]] || source /ws/install/local_setup.bash; } && exec bash --noprofile --norc -i'
     fi
     ;;
-  *) echo "Usage: $0 base|image|verify|shell" >&2; exit 2 ;;
+  *) echo "Usage: $0 base|image|verify|shell|integrated-verify|integrated-shell" >&2; exit 2 ;;
 esac

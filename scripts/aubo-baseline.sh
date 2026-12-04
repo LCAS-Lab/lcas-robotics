@@ -15,7 +15,13 @@ case "${1:-}" in
     [[ "$actual" == "$old_id" ]] || { echo 'Historical image identity differs.' >&2; exit 1; }
     echo 'Historical image identity matches; this does not qualify embedded driver source.'
     ;;
-  image)
+  image|integrated-image)
+    dockerfile=Dockerfile.aubo
+    if [[ "$1" == integrated-image ]]; then
+      candidate=lcas-robotics:aubo-isaac-3.2-arm64-candidate
+      dockerfile=Dockerfile.integrated
+      docker image inspect lcas-robotics:isaac-3.2-arm64 >/dev/null
+    fi
     [[ "$(uname -m)" == aarch64 ]] || { echo 'Baseline candidate requires native ARM64.' >&2; exit 1; }
     [[ "$(git -C "$src" rev-parse HEAD)" == "$revision" ]] || { echo 'Run make fetch-vendor and check the pinned revision.' >&2; exit 1; }
     [[ "$(git -C "$src/aubo_description" rev-parse HEAD)" == "$description" ]] || { echo 'Description submodule is not at the pinned revision.' >&2; exit 1; }
@@ -38,8 +44,8 @@ case "${1:-}" in
     fi
     rm -f "$context/lfs-pointers.txt"
     cp -- "$sdk" "$context/sdk.zip"
-    cp "$root/docker/Dockerfile.aubo" "$context/Dockerfile"
-    docker build --platform linux/arm64 -t "$candidate" "$context"
+    cp "$root/docker/$dockerfile" "$context/Dockerfile"
+    docker build --pull=false --platform linux/arm64 -t "$candidate" "$context"
     docker image inspect "$candidate" --format '{{.Id}}'
     ;;
   verify|shell)
@@ -65,5 +71,5 @@ case "${1:-}" in
       docker run "${args[@]}" -it "$candidate" -c 'source /opt/ros/humble/setup.bash && source /ws/install/local_setup.bash && exec bash --noprofile --norc -i'
     fi
     ;;
-  *) echo "Usage: $0 inspect|image|verify|shell" >&2; exit 2 ;;
+  *) echo "Usage: $0 inspect|image|integrated-image|verify|shell" >&2; exit 2 ;;
 esac
