@@ -70,3 +70,26 @@ These Python package pins reflect the successful manual installation and source 
 ## 4. Fetch pinned sources
 
 With the virtual environment active, use `make fetch-isaac` and/or `make fetch-vendor`. These commands use the manifests under `manifests/`. The AUBO and Isaac ROS Docker workflows remain independent. See [AUBO baseline reproduction](../baselines/aubo-humble-arm64/README.md) for the SDK archive and build steps.
+
+## 5. Jetson troubleshooting: missing GPU CDI device
+
+Observed on Jetson AGX Orin with NVIDIA Container Toolkit 1.16.2 (December 4, 2026): `make verify` failed before the Isaac ROS container started with `failed to inject CDI devices: unresolvable CDI devices nvidia.com/gpu=all`.
+
+Check the host configuration:
+
+```bash
+sudo nvidia-ctk cdi list
+ls -la /etc/cdi /var/run/cdi
+```
+
+The affected host had `/etc/cdi/nvidia-pva.yaml` and `nvidia.com/pva=all`, but no GPU CDI specification. If `nvidia.com/gpu=all` is missing on this Jetson configuration, generate the GPU specification using the Isaac ROS 3.2 Jetson procedure (inspect any existing GPU specification before replacing it):
+
+```bash
+sudo nvidia-ctk cdi generate --mode=csv --output=/etc/cdi/nvidia.yaml
+sudo nvidia-ctk cdi list
+make verify
+```
+
+Confirm both `nvidia.com/gpu=all` and `nvidia.com/pva=all` are listed. Preserve the existing PVA specification. CDI is host configuration, not an image dependency; this is not a per-container setup step. No image rebuild or Docker reinstall was needed in this incident. The subsequent `make verify` passed ROS package discovery and CUDA initialization with one CUDA device. The CDI generation output was not retained in the reported evidence; the reason the GPU specification was originally absent is unknown.
+
+Reference: [Isaac ROS 3.2 — Jetson VPI setup](https://nvidia-isaac-ros.github.io/v/release-3.2/getting_started/hardware_setup/compute/jetson_vpi.html).
