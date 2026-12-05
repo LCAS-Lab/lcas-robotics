@@ -17,12 +17,47 @@ case "${1:-}" in
     ;;
   image|integrated-image)
     dockerfile=Dockerfile.aubo
+    arch=arm64
+    build_args=()
+
     if [[ "$1" == integrated-image ]]; then
-      candidate=lcas-robotics:aubo-isaac-3.2-arm64-candidate
+      case "$(uname -m)" in
+        aarch64)
+          arch=arm64
+          sdk_arch=aarch64
+          ;;
+        x86_64)
+          arch=amd64
+          sdk_arch=x86_64
+          sdk_hash=b76fc5024c4e2a91a6b55e4217ce326a3c263ae53091526eedce3eab46609e80
+          ;;
+        *)
+          echo 'Unsupported native architecture.' >&2
+          exit 1
+          ;;
+      esac
+
+      base="lcas-robotics:isaac-3.2-$arch"
+      candidate="lcas-robotics:aubo-isaac-3.2-$arch-candidate"
       dockerfile=Dockerfile.integrated
-      docker image inspect lcas-robotics:isaac-3.2-arm64 >/dev/null
+      sdk_root="aubo_sdk-0.24.1-rc.3-Linux_${sdk_arch}+318754d"
+
+      docker image inspect "$base" >/dev/null
+
+      build_args=(
+        --build-arg "BASE_IMAGE=$base"
+        --build-arg "SDK_SHA256=$sdk_hash"
+        --build-arg "SDK_ROOT=$sdk_root"
+      )
+    else
+      [[ "$(uname -m)" == aarch64 ]] || {
+        echo 'Standalone baseline requires native ARM64.' >&2
+        exit 1
+      }
     fi
-    [[ "$(uname -m)" == aarch64 ]] || { echo 'Baseline candidate requires native ARM64.' >&2; exit 1; }
+
+    printf 'Architecture: %s\n' "$arch"
+    printf 'Candidate: %s\n' "$candidate"
     [[ "$(git -C "$src" rev-parse HEAD)" == "$revision" ]] || { echo 'Run make fetch-vendor and check the pinned revision.' >&2; exit 1; }
     [[ "$(git -C "$src/aubo_description" rev-parse HEAD)" == "$description" ]] || { echo 'Description submodule is not at the pinned revision.' >&2; exit 1; }
     [[ -z "$(git -C "$src" status --porcelain --ignore-submodules=none)" ]] || { echo 'Vendor checkout is dirty.' >&2; exit 1; }
@@ -45,7 +80,8 @@ case "${1:-}" in
     rm -f "$context/lfs-pointers.txt"
     cp -- "$sdk" "$context/sdk.zip"
     cp "$root/docker/$dockerfile" "$context/Dockerfile"
-    docker build --pull=false --platform linux/arm64 -t "$candidate" "$context"
+    docker build --pull=false --platform "linux/$arch" \
+      "${build_args[@]}" -t "$candidate" "$context"
     docker image inspect "$candidate" --format '{{.Id}}'
     ;;
   verify|shell)

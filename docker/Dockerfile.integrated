@@ -1,6 +1,9 @@
 # Integrated AUBO vendor underlay on the LCAS Isaac ROS foundation.
 ARG BASE_IMAGE=lcas-robotics:isaac-3.2-arm64
 FROM ${BASE_IMAGE}
+
+ARG SDK_SHA256=ae4156094e278d18f412c27e3c90eee45b57e7f01abc39addc6206e330d8f0c1
+ARG SDK_ROOT=aubo_sdk-0.24.1-rc.3-Linux_aarch64+318754d
 USER root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ENV DEBIAN_FRONTEND=noninteractive
@@ -16,9 +19,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /ws
 COPY src/ /ws/src/aubo_ros2_driver/
 COPY sdk.zip /tmp/aubo-sdk.zip
-RUN echo 'ae4156094e278d18f412c27e3c90eee45b57e7f01abc39addc6206e330d8f0c1  /tmp/aubo-sdk.zip' | sha256sum -c - \
+RUN printf '%s  %s\n' "$SDK_SHA256" /tmp/aubo-sdk.zip | sha256sum -c - \
     && unzip -q /tmp/aubo-sdk.zip -d /opt \
-    && mv /opt/aubo_sdk-0.24.1-rc.3-Linux_aarch64+318754d /opt/aubo-sdk \
+    && mv "/opt/$SDK_ROOT" /opt/aubo-sdk \
     && rm /tmp/aubo-sdk.zip \
     && test -d /opt/aubo-sdk/lib/cmake/aubo_sdk
 RUN if [ ! -f /etc/ros/rosdep/sources.list.d/20-default.list ]; then rosdep init; fi \

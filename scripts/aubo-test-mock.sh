@@ -5,7 +5,12 @@ case "${1:-standalone}" in
   standalone)
     candidate=lcas-aubo-baseline:humble-arm64-candidate ;;
   integrated)
-    candidate=lcas-robotics:aubo-isaac-3.2-arm64-candidate ;;
+    case "$(uname -m)" in
+      aarch64) arch=arm64 ;;
+      x86_64) arch=amd64 ;;
+      *) echo 'Unsupported native architecture.' >&2; exit 1 ;;
+    esac
+    candidate="lcas-robotics:aubo-isaac-3.2-$arch-candidate" ;;
   *)
     echo "Usage: $0 [standalone|integrated]" >&2
     exit 2 ;;

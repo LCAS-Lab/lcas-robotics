@@ -13,11 +13,7 @@ integrated=0
 
 case "${1:-}" in
   integrated-verify|integrated-shell)
-    [[ "$arch" == arm64 ]] || {
-      echo "Integrated candidate requires ARM64." >&2
-      exit 1
-    }
-    image=lcas-robotics:aubo-isaac-3.2-arm64-candidate
+    image="lcas-robotics:aubo-isaac-3.2-$arch-candidate"
     integrated=1
     set -- "${1#integrated-}"
     ;;
