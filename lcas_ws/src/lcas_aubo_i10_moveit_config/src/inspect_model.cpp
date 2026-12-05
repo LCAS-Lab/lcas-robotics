@@ -14,6 +14,8 @@
 #include <random>
 #include <set>
 #include <algorithm>
+#include <cmath>
+#include <limits>
 
 std::string read_file(const std::string& path)
 {
@@ -136,6 +138,62 @@ int inspect(const rclcpp::Node::SharedPtr& node,
 
         scene.checkSelfCollision(request, result, state);
 
+        // Distance-based collision checking used by MoveIt Servo.
+        collision_detection::CollisionRequest distance_request;
+        distance_request.group_name = "manipulator";
+        distance_request.distance = true;
+        distance_request.contacts = true;
+
+        collision_detection::CollisionResult self_result;
+        collision_detection::CollisionResult world_result;
+
+        state.updateCollisionBodyTransforms();
+
+        scene.getCollisionEnvUnpadded()->checkSelfCollision(
+            distance_request, self_result, state,
+            scene.getAllowedCollisionMatrix());
+
+        scene.getCollisionEnv()->checkRobotCollision(
+            distance_request, world_result, state,
+            scene.getAllowedCollisionMatrix());
+
+
+        collision_detection::DistanceRequest pair_request;
+        collision_detection::DistanceResult pair_result;
+
+        pair_request.group_name = "manipulator";
+        pair_request.enableGroup(model);
+        pair_request.acm = &scene.getAllowedCollisionMatrix();
+        pair_request.enable_nearest_points = true;
+
+        scene.getCollisionEnvUnpadded()->distanceSelf(
+            pair_request, pair_result, state);
+
+        const auto& closest = pair_result.minimum_distance;
+
+        std::cout << std::setprecision(9)
+                  << "Closest pair: "
+                  << closest.link_names[0] << " <-> "
+                  << closest.link_names[1] << "\n"
+                  << "Pair distance [m]: "
+                  << closest.distance << "\n"
+                  << "Nearest point A: "
+                  << closest.nearest_points[0].transpose() << "\n"
+                  << "Nearest point B: "
+                  << closest.nearest_points[1].transpose() << "\n";
+
+        std::cout << std::setprecision(9)
+                  << "Self distance [m]: "
+                  << self_result.distance << "\n"
+                  << "Self collision: "
+                  << self_result.collision << "\n"
+                  << "World distance [m]: "
+                  << world_result.distance << "\n"
+                  << "World collision: "
+                  << world_result.collision << "\n"
+                  << std::setprecision(6);
+
+
         std::cout << "Self-collision: "
                   << (result.collision ? "YES" : "NO") << "\n";
 
@@ -152,6 +210,211 @@ int inspect(const rclcpp::Node::SharedPtr& node,
         }
     }
 
+
+
+    // Diagnostic only: isolate the base-shoulder pair.
+    collision_detection::AllowedCollisionMatrix pair_acm(
+        collision_links, true);
+
+    pair_acm.setEntry(
+        "base_link", "shoulder_Link", false);
+
+    collision_detection::DistanceRequest sweep_request;
+    sweep_request.group_name = "manipulator";
+    sweep_request.enableGroup(model);
+    sweep_request.acm = &pair_acm;
+
+    const auto& bounds =
+        model->getVariableBounds("shoulder_joint");
+
+    constexpr double pi = 3.141592653589793;
+
+    const double lo = bounds.position_bounded_
+        ? bounds.min_position_ : -pi;
+
+    const double hi = bounds.position_bounded_
+        ? bounds.max_position_ : pi;
+
+    const int intervals = static_cast<int>(
+        std::ceil((hi - lo) / (pi / 360.0)));
+
+    require(intervals > 0 && intervals <= 5000,
+            "Unexpected sweep range");
+
+    double min_distance = std::numeric_limits<double>::max();
+    double max_distance = 0.0;
+    int collision_count = 0;
+
+    for (int i = 0; i <= intervals; ++i)
+    {
+        const double angle =
+            lo + (hi - lo) * i / intervals;
+
+        state.setToDefaultValues();
+        state.setVariablePosition("shoulder_joint", angle);
+        state.update();
+        state.updateCollisionBodyTransforms();
+
+        collision_detection::DistanceResult result;
+
+        scene.getCollisionEnvUnpadded()->distanceSelf(
+            sweep_request, result, state);
+
+        const double d = result.minimum_distance.distance;
+
+        require(std::isfinite(d) && d < 1000.0,
+                "Invalid pair distance");
+
+        min_distance = std::min(min_distance, d);
+        max_distance = std::max(max_distance, d);
+
+        collision_detection::CollisionRequest binary_request;
+        binary_request.group_name = "manipulator";
+
+        collision_detection::CollisionResult binary_result;
+
+        scene.getCollisionEnvUnpadded()->checkSelfCollision(
+            binary_request, binary_result, state, pair_acm);
+
+        if (result.collision || binary_result.collision)
+            ++collision_count;
+    }
+
+    std::cout << "\n=== Base-shoulder clearance sweep ===\n"
+              << std::setprecision(9)
+              << "Joint range [rad]: " << lo
+              << " to " << hi << "\n"
+              << "Samples: " << intervals + 1 << "\n"
+              << "Minimum clearance [m]: "
+              << min_distance << "\n"
+              << "Maximum clearance [m]: "
+              << max_distance << "\n"
+              << "Collision samples: "
+              << collision_count << "\n";
+
+    {
+    // Diagnostic only: isolate the wrist1-wrist2 pair.
+    collision_detection::AllowedCollisionMatrix pair_acm(
+        collision_links, true);
+
+    pair_acm.setEntry(
+        "wrist1_Link", "wrist2_Link", false);
+
+    collision_detection::DistanceRequest sweep_request;
+    sweep_request.group_name = "manipulator";
+    sweep_request.enableGroup(model);
+    sweep_request.acm = &pair_acm;
+
+    const auto& bounds =
+        model->getVariableBounds("wrist2_joint");
+
+    constexpr double pi = 3.141592653589793;
+
+    const double lo = bounds.position_bounded_
+        ? bounds.min_position_ : -pi;
+
+    const double hi = bounds.position_bounded_
+        ? bounds.max_position_ : pi;
+
+    const int intervals = static_cast<int>(
+        std::ceil((hi - lo) / (pi / 360.0)));
+
+    require(intervals > 0 && intervals <= 5000,
+            "Unexpected sweep range");
+
+    double min_distance = std::numeric_limits<double>::max();
+    double max_distance = 0.0;
+    int collision_count = 0;
+
+    for (int i = 0; i <= intervals; ++i)
+    {
+        const double angle =
+            lo + (hi - lo) * i / intervals;
+
+        state.setToDefaultValues();
+        state.setVariablePosition("wrist2_joint", angle);
+        state.update();
+        state.updateCollisionBodyTransforms();
+
+        collision_detection::DistanceResult result;
+
+        scene.getCollisionEnvUnpadded()->distanceSelf(
+            sweep_request, result, state);
+
+        const double d = result.minimum_distance.distance;
+
+        require(std::isfinite(d) && d < 1000.0,
+                "Invalid pair distance");
+
+        min_distance = std::min(min_distance, d);
+        max_distance = std::max(max_distance, d);
+
+        collision_detection::CollisionRequest binary_request;
+        binary_request.group_name = "manipulator";
+
+        collision_detection::CollisionResult binary_result;
+
+        scene.getCollisionEnvUnpadded()->checkSelfCollision(
+            binary_request, binary_result, state, pair_acm);
+
+        if (result.collision || binary_result.collision)
+            ++collision_count;
+    }
+
+    std::cout << "\n=== Wrist1-wrist2 clearance sweep ===\n"
+              << std::setprecision(9)
+              << "Joint range [rad]: " << lo
+              << " to " << hi << "\n"
+              << "Samples: " << intervals + 1 << "\n"
+              << "Minimum clearance [m]: "
+              << min_distance << "\n"
+              << "Maximum clearance [m]: "
+              << max_distance << "\n"
+              << "Collision samples: "
+              << collision_count << "\n";
+
+    }
+
+    // Temporary ACM: exclude only the identified adjacent pair.
+    auto candidate_acm = scene.getAllowedCollisionMatrix();
+
+    candidate_acm.setEntry(
+        "base_link", "shoulder_Link", true);
+
+    candidate_acm.setEntry(
+        "wrist1_Link", "wrist2_Link", true);
+
+    collision_detection::DistanceRequest candidate_request;
+    candidate_request.group_name = "manipulator";
+    candidate_request.enableGroup(model);
+    candidate_request.acm = &candidate_acm;
+
+    std::cout << "\n=== Candidate ACM clearance ===\n";
+
+    for (const auto& sample : samples)
+    {
+        state.setJointGroupPositions(group, sample.second);
+        state.update();
+        state.updateCollisionBodyTransforms();
+
+        collision_detection::DistanceResult result;
+
+        scene.getCollisionEnvUnpadded()->distanceSelf(
+            candidate_request, result, state);
+
+        const auto& closest = result.minimum_distance;
+
+        std::cout << "State: " << sample.first << "\n"
+                  << "Next closest pair: "
+                  << closest.link_names[0] << " <-> "
+                  << closest.link_names[1] << "\n"
+                  << "Next clearance [m]: "
+                  << closest.distance << "\n"
+                  << "Collision: " << result.collision
+                  << "\n";
+    }
+
+    std::cout << std::setprecision(6);
 
     // Deterministic randomized collision-filter regression.
     using Pair = std::pair<std::string, std::string>;
@@ -226,6 +489,13 @@ int inspect(const rclcpp::Node::SharedPtr& node,
         const auto raw = collect(raw_acm);
         const auto filtered = collect(filtered_acm);
 
+        const auto candidate = collect(candidate_acm);
+
+        require(candidate == filtered,
+                "Candidate ACM changed collision pairs at sample "
+                + std::to_string(i));
+
+
         auto expected = raw;
 
         for (const auto& pair : excluded)
@@ -276,6 +546,8 @@ int inspect(const rclcpp::Node::SharedPtr& node,
             "No collision-free samples");
 
     std::cout << "PASS: 1000/1000 pair-set comparisons\n";
+    std::cout << "PASS: 1000/1000 candidate ACM comparisons\n";
+
     std::cout << "PASS: Positive and negative collision samples\n";
 
     std::cout << "\nPASS: Robot model inspection completed.\n";
