@@ -204,3 +204,67 @@ using isolated mock hardware.
 
 This milestone establishes an intermediate research
 software baseline, not a physical robot safety certification.
+
+## 9. M1.7a/M1.7b — Unified Launch and Keyboard Control
+
+Date: December 4, 2026
+Platform: Native AMD64
+
+Integrated image:
+sha256:1736f88a18dc8f0b5a9b64091e6178299a0b30686585669880837bf6f4e90254
+
+### Unified Launch
+
+- Static URDF equivalence: PASS
+- SRDF equivalence: PASS
+- Servo parameter equivalence: PASS
+- Kinematics parameter equivalence: PASS
+- RViz configuration equivalence: PASS
+- Mock readiness negative test: PASS
+- Mock readiness positive test: PASS
+- Automatic controller activation: PASS
+- Headless launch: PASS
+- Headless graceful shutdown: PASS
+- Automatic RViz launch: PASS
+- GUI motion observation: PASS
+- GUI shutdown process cleanup: PASS
+
+### JointJog Numerical Regression
+
+| Environment | J1 displacement [deg] |
+|---|---:|
+| M1.6 manual startup | 9.552090 |
+| M1.7a headless | 9.551674 |
+| M1.7a GUI | 9.552978 |
+
+All three runs reported:
+
+- Negligible displacement of other joints
+- Zero measured residual motion
+- Normal Servo status
+- Successful Servo stop service
+
+Maximum displacement spread: 0.001304 degrees.
+
+### Keyboard Control
+
+- Interactive Cartesian commands: operator-confirmed PASS
+- Repeated keyboard input: PASS
+- Session displacement guard: PASS
+- Exception-triggered Servo stop: PASS
+- Installed ROS executable: operator-confirmed PASS
+- Normal interactive operation: operator-confirmed PASS
+
+### Remaining Qualification
+
+- Launch failure exit-code propagation
+- GUI launch shutdown exit-code verification
+- Quantitative keyboard stopping response
+- Dedicated command timeout regression
+- Complete command arbitration
+- Collision and singularity response regression
+- Reproduction of Cartesian raw experimental data
+- ARM64 regression
+- Physical robot qualification
+
+No physical robot motion was performed.

@@ -141,3 +141,60 @@ Run:
 - Planning volume warning observed.
 - Time parameterization remains pending.
 - No physical robot commands issued.
+
+## Unified Mock Servo Environment
+
+### Launch
+
+On the host:
+
+    make integrated-shell-gui
+
+Inside the container:
+
+    cd /workspaces/lcas/lcas_ws
+    colcon build --packages-select lcas_aubo_i10_moveit_config --symlink-install
+    source install/local_setup.bash
+    ros2 launch lcas_aubo_i10_moveit_config servo_demo.launch.py
+
+For headless operation:
+
+    ros2 launch lcas_aubo_i10_moveit_config servo_demo.launch.py rviz:=false
+
+### Cartesian Keyboard Control
+
+Open a second terminal in the same container and source
+the ROS, vendor, and LCAS workspace overlays.
+
+    ros2 run lcas_aubo_i10_moveit_config keyboard_servo.py
+
+| Keys | Command |
+|---|---|
+| W / S | +/- X translation |
+| A / D | +/- Y translation |
+| R / F | +/- Z translation |
+| J / L | +/- Roll |
+| I / K | +/- Pitch |
+| U / O | +/- Yaw |
+| SPACE | Stop jog |
+| Q / Ctrl+C | Stop Servo and exit |
+
+Default parameters:
+
+- Linear command: 0.03 m/s
+- Angular command: 0.15 rad/s
+- Command rate: 50 Hz
+- Jog pulse: 250 ms
+- Reference frame: base_link
+- Session joint displacement threshold: 0.25 rad
+- Feedback watchdog: 200 ms
+
+Repeated keyboard input extends the jog duration.
+
+### Restrictions
+
+This environment is qualified for isolated mock hardware only.
+Physical robot operation is not authorized.
+
+Keyboard stopping is not an emergency stop mechanism.
+Publisher discovery is not comprehensive command arbitration.

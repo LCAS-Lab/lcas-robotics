@@ -1,0 +1,8 @@
+# Qualified M1.6 initial configuration [rad].
+# Mock hardware only.
+shoulder_joint: 0.0
+upperArm_joint: -0.3
+foreArm_joint: 1.0
+wrist1_joint: 0.2
+wrist2_joint: 1.0
+wrist3_joint: 0.0
