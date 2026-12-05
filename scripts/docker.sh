@@ -12,7 +12,7 @@ image="lcas-robotics:isaac-3.2-$arch"
 integrated=0
 
 case "${1:-}" in
-  integrated-verify|integrated-shell)
+  integrated-verify|integrated-shell|integrated-shell-gui)
     image="lcas-robotics:aubo-isaac-3.2-$arch-candidate"
     integrated=1
     set -- "${1#integrated-}"
@@ -34,7 +34,7 @@ case "${1:-}" in
     docker build --pull=false --build-arg "BASE_IMAGE=$base" -f "$root/docker/Dockerfile.lcas" -t "$image" "$root/docker"
     docker image inspect "$image" --format '{{.Id}}'
     ;;
-  verify|shell)
+  verify|shell|shell-gui)
     docker image inspect "$image" >/dev/null || { echo 'Run make image first.' >&2; exit 1; }
     args=(--rm --network none --runtime nvidia --user "$(id -u):$(id -g)" -e HOME=/tmp -e ROS_HOME=/tmp/.ros -e ROS_LOCALHOST_ONLY=1 -e ROS_DOMAIN_ID=72 -e NVIDIA_DRIVER_CAPABILITIES=all)
     args+=(-e LCAS_INTEGRATED="$integrated")
@@ -43,6 +43,52 @@ case "${1:-}" in
     else
       args+=(-e NVIDIA_VISIBLE_DEVICES=all)
     fi
+    if [[ "$1" == shell-gui ]]; then
+      [[ -n "${DISPLAY:-}" ]] || {
+        echo "DISPLAY is not configured." >&2
+        exit 1
+      }
+
+      [[ -d /tmp/.X11-unix ]] || {
+        echo "X11 socket directory is missing." >&2
+        exit 1
+      }
+
+      command -v xauth >/dev/null
+
+      host_auth="${XAUTHORITY:-$HOME/.Xauthority}"
+
+      [[ -r "$host_auth" ]] || {
+        echo "Host Xauthority is not readable." >&2
+        exit 1
+      }
+
+      gui_auth="$(mktemp /tmp/lcas-xauth.XXXXXX)"
+      chmod 600 "$gui_auth"
+
+      trap 'rm -f "$gui_auth"' EXIT
+
+      xauth -f "$host_auth" nlist "$DISPLAY" |
+        sed 's/^..../ffff/' |
+        xauth -f "$gui_auth" nmerge -
+
+      [[ -s "$gui_auth" ]] || {
+        echo "Failed to prepare X11 authorization." >&2
+        exit 1
+      }
+
+      args+=(
+        -e "DISPLAY=$DISPLAY"
+        -e XAUTHORITY=/tmp/lcas.Xauthority
+        -e QT_X11_NO_MITSHM=1
+        -v /tmp/.X11-unix:/tmp/.X11-unix:ro
+        -v "$gui_auth:/tmp/lcas.Xauthority:ro"
+      )
+
+      echo "GUI mode enabled for DISPLAY=$DISPLAY"
+      echo "Network isolation retained."
+    fi
+
     if [[ "$1" == verify ]]; then
       docker run "${args[@]}" --entrypoint /bin/bash "$image" -c '
         set -eo pipefail
@@ -76,5 +122,5 @@ case "${1:-}" in
       docker run "${args[@]}" -it -v "$root:/workspaces/lcas" -w /workspaces/lcas --entrypoint /bin/bash "$image" -c 'source /opt/ros/humble/setup.bash && { [[ "$LCAS_INTEGRATED" == 0 ]] || source /ws/install/local_setup.bash; } && exec bash --noprofile --norc -i'
     fi
     ;;
-  *) echo "Usage: $0 base|image|verify|shell|integrated-verify|integrated-shell" >&2; exit 2 ;;
+  *) echo "Usage: $0 base|image|verify|shell|integrated-verify|integrated-shell|integrated-shell-gui" >&2; exit 2 ;;
 esac

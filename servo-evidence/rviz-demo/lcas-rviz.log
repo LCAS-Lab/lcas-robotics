@@ -1,0 +1,4 @@
+QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-triton-server'
+[INFO] [1796441415.563265891] [rviz2]: Stereo is NOT SUPPORTED
+[INFO] [1796441415.563353188] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[INFO] [1796441415.753530071] [rviz2]: Stereo is NOT SUPPORTED

@@ -1,0 +1,3 @@
+# Preserve original machine-generated experimental evidence.
+*.log whitespace=-blank-at-eol
+robot_bent.urdf whitespace=-blank-at-eol

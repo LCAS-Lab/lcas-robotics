@@ -1,0 +1,9 @@
+[INFO] [1796441524.896825495] [robot_state_publisher]: got segment base_link
+[INFO] [1796441524.896892974] [robot_state_publisher]: got segment ee_link
+[INFO] [1796441524.896898765] [robot_state_publisher]: got segment foreArm_Link
+[INFO] [1796441524.896902923] [robot_state_publisher]: got segment shoulder_Link
+[INFO] [1796441524.896906761] [robot_state_publisher]: got segment upperArm_Link
+[INFO] [1796441524.896910197] [robot_state_publisher]: got segment world
+[INFO] [1796441524.896913724] [robot_state_publisher]: got segment wrist1_Link
+[INFO] [1796441524.896917140] [robot_state_publisher]: got segment wrist2_Link
+[INFO] [1796441524.896920547] [robot_state_publisher]: got segment wrist3_Link

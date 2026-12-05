@@ -86,3 +86,8 @@ integrated-test-mock:
 
 integrated-shell:
 	@bash scripts/docker.sh integrated-shell
+
+.PHONY: integrated-shell-gui
+
+integrated-shell-gui:
+	@bash scripts/docker.sh integrated-shell-gui

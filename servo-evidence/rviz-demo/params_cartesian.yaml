@@ -1,0 +1,580 @@
+controller_manager:
+  ros__parameters:
+    robot_description: "<robot name=\"aubo_robot\">\n  <dh_type type=\"modified\"\
+      \ />\n  <safety_para singularity_consistent=\"0.02 0.01 10 0.2 0.045 10\" />\n\
+      \  <friction_coeff value=\"0.65\" />\n  <link name=\"base_link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.000136 0.001601 0.018986\" />\n      <mass\
+      \ value=\"2.592\" />\n      <inertia ixx=\"0.008524\" ixy=\"-0.000001\" ixz=\"\
+      -0.000005\" iyy=\"0.007934\" iyz=\"-0.000081\" izz=\"0.015304\" />\n    </inertial>\n\
+      \    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link0.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link0.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <link name=\"shoulder_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.000004 0.005112 -0.026275\" />\n     \
+      \ <mass value=\"10.180139\" />\n      <inertia ixx=\"0.043326\" ixy=\"0.000003\"\
+      \ ixz=\"0.000003\" iyy=\"0.042233\" iyz=\"-0.001767\" izz=\"0.029902\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link1.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link1.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"shoulder_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"0 0 3.1415926535897932384626433832795\"\
+      \ xyz=\"0 0 0.1632\" />\n    <parent link=\"base_link\" />\n    <child link=\"\
+      shoulder_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"267\" lower=\"\
+      -6.283185307179586476925286766559\" start_stop=\"411\" upper=\"6.283185307179586476925286766559\"\
+      \ velocity=\"3.1416\" />\n  </joint>\n  <link name=\"upperArm_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.231117 -0.000013 -0.022852\" />\n     \
+      \ <mass value=\"18.096361\" />\n      <inertia ixx=\"0.064904\" ixy=\"0.00003\"\
+      \ ixz=\"-0.033711\" iyy=\"1.524623\" iyz=\"0.000015\" izz=\"1.505664\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link2.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link2.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"upperArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 -1.5707963267948966192313216916398\
+      \ 0\" xyz=\"0 0.2013 0\" />\n    <parent link=\"shoulder_Link\" />\n    <child\
+      \ link=\"upperArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      267\" lower=\"-6.283185307179586476925286766559\" start_stop=\"411\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"foreArm_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.41956 -0.000019 0.118053\" />\n      <mass value=\"4.448092\" />\n      <inertia\
+      \ ixx=\"0.006799\" ixy=\"0.000016\" ixz=\"0.004004\" iyy=\"0.246194\" iyz=\"\
+      0.000005\" izz=\"0.24479\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link3.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link3.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"foreArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-3.1415926535897932384626433832795 0\
+      \ 0\" xyz=\"0.647 0 0\" />\n    <parent link=\"upperArm_Link\" />\n    <child\
+      \ link=\"foreArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      133\" lower=\"-6.283185307179586476925286766559\" start_stop=\"207\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"2.5656\" />\n  </joint>\n  <link\
+      \ name=\"wrist1_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000047 0.009773 -0.005726\" />\n      <mass value=\"1.79166\" />\n      <inertia\
+      \ ixx=\"0.002457\" ixy=\"0.000004\" ixz=\"0.000001\" iyy=\"0.00159\" iyz=\"\
+      -0.000123\" izz=\"0.002183\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link4.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link4.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist1_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"3.1415926535897932384626433832795 0\
+      \ 1.5707963267948966192313216916398\" xyz=\"0.6005 0 0\" />\n    <parent link=\"\
+      foreArm_Link\" />\n    <child link=\"wrist1_Link\" />\n    <axis xyz=\"0 0 1\"\
+      \ />\n    <limit effort=\"49\" lower=\"-6.283185307179586476925286766559\" start_stop=\"\
+      66\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n\
+      \  <link name=\"wrist2_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\"\
+      \ xyz=\"-0.000038 -0.011278 -0.001539\" />\n      <mass value=\"1.628022\" />\n\
+      \      <inertia ixx=\"0.001951\" ixy=\"0.000003\" ixz=\"-0.000001\" iyy=\"0.001154\"\
+      \ iyz=\"0.000042\" izz=\"0.001931\" />\n    </inertial>\n    <visual>\n    \
+      \  <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link5.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link5.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist2_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 0\
+      \ 0\" xyz=\"0 0.1025 0\" />\n    <parent link=\"wrist1_Link\" />\n    <child\
+      \ link=\"wrist2_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      13.5\" lower=\"-6.283185307179586476925286766559\" start_stop=\"34\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"wrist3_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000022 0.0006 -0.017081\" />\n      <mass value=\"0.1978\" />\n      <inertia\
+      \ ixx=\"0.000118\" ixy=\"0\" ixz=\"0\" iyy=\"0.000112\" iyz=\"0.000001\" izz=\"\
+      0.000184\" />\n    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link6.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link6.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"wrist3_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"1.5707963267948966192313216916398 0 0\" xyz=\"0 -0.094\
+      \ 0\" />\n    <parent link=\"wrist2_Link\" />\n    <child link=\"wrist3_Link\"\
+      \ />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"13.5\" lower=\"-6.283185307179586476925286766559\"\
+      \ start_stop=\"34\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\"\
+      \ />\n  </joint>\n  <link name=\"world\" />\n  <joint name=\"world_joint\" type=\"\
+      fixed\">\n    <parent link=\"world\" />\n    <child link=\"base_link\" />\n\
+      \    <origin rpy=\"0.0 0.0 0.0\" xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <joint\
+      \ name=\"ee_fixed_joint\" type=\"fixed\">\n    <parent link=\"wrist3_Link\"\
+      \ />\n    <child link=\"ee_link\" />\n    <origin rpy=\"0.0 0.0 1.5707963267948966\"\
+      \ xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <link name=\"ee_link\">\n    <collision>\n\
+      \      <geometry>\n        <box size=\"0.01 0.01 0.01\" />\n      </geometry>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.01 0 0\" />\n    </collision>\n  </link>\n\
+      \  <transmission name=\"shoulder_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"shoulder_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"shoulder_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"foreArm_trans\"\
+      >\n    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      foreArm_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      foreArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"upperArm_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"upperArm_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"upperArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist1_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist1_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist1_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"wrist2_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"wrist2_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"wrist2_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist3_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist3_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist3_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <gazebo reference=\"shoulder_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"upperArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"foreArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist1_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist2_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist3_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"ee_link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo>\n    \n  </gazebo>\n  <ros2_control name=\"auboHardwareInterface\"\
+      \ type=\"system\">\n    <hardware><plugin>mock_components/GenericSystem</plugin></hardware><joint\
+      \ name=\"shoulder_joint\">\n      <command_interface name=\"position\">\n  \
+      \      <param name=\"min\">{-2*pi}</param>\n        <param name=\"max\">{2*pi}</param>\n\
+      \      </command_interface>\n      <command_interface name=\"velocity\" />\n\
+      \      <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.0</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"upperArm_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">-0.3</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"foreArm_joint\">\n \
+      \     <command_interface name=\"position\">\n        <param name=\"min\">-2.41</param>\n\
+      \        <param name=\"max\">2.41</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">1.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n    <joint name=\"\
+      wrist1_joint\">\n      <command_interface name=\"position\">\n        <param\
+      \ name=\"min\">-2.66</param>\n        <param name=\"max\">2.66</param>\n   \
+      \   </command_interface>\n      <command_interface name=\"velocity\" />\n  \
+      \    <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.2</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"wrist2_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">1.0</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"wrist3_joint\">\n  \
+      \    <command_interface name=\"position\">\n        <param name=\"min\">-2.23</param>\n\
+      \        <param name=\"max\">2.23</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">0.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n  </ros2_control>\n\
+      </robot>"
+robot_state_publisher:
+  ros__parameters:
+    robot_description: "<robot name=\"aubo_robot\">\n  <dh_type type=\"modified\"\
+      \ />\n  <safety_para singularity_consistent=\"0.02 0.01 10 0.2 0.045 10\" />\n\
+      \  <friction_coeff value=\"0.65\" />\n  <link name=\"base_link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.000136 0.001601 0.018986\" />\n      <mass\
+      \ value=\"2.592\" />\n      <inertia ixx=\"0.008524\" ixy=\"-0.000001\" ixz=\"\
+      -0.000005\" iyy=\"0.007934\" iyz=\"-0.000081\" izz=\"0.015304\" />\n    </inertial>\n\
+      \    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link0.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link0.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <link name=\"shoulder_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.000004 0.005112 -0.026275\" />\n     \
+      \ <mass value=\"10.180139\" />\n      <inertia ixx=\"0.043326\" ixy=\"0.000003\"\
+      \ ixz=\"0.000003\" iyy=\"0.042233\" iyz=\"-0.001767\" izz=\"0.029902\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link1.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link1.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"shoulder_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"0 0 3.1415926535897932384626433832795\"\
+      \ xyz=\"0 0 0.1632\" />\n    <parent link=\"base_link\" />\n    <child link=\"\
+      shoulder_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"267\" lower=\"\
+      -6.283185307179586476925286766559\" start_stop=\"411\" upper=\"6.283185307179586476925286766559\"\
+      \ velocity=\"3.1416\" />\n  </joint>\n  <link name=\"upperArm_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.231117 -0.000013 -0.022852\" />\n     \
+      \ <mass value=\"18.096361\" />\n      <inertia ixx=\"0.064904\" ixy=\"0.00003\"\
+      \ ixz=\"-0.033711\" iyy=\"1.524623\" iyz=\"0.000015\" izz=\"1.505664\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link2.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link2.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"upperArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 -1.5707963267948966192313216916398\
+      \ 0\" xyz=\"0 0.2013 0\" />\n    <parent link=\"shoulder_Link\" />\n    <child\
+      \ link=\"upperArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      267\" lower=\"-6.283185307179586476925286766559\" start_stop=\"411\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"foreArm_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.41956 -0.000019 0.118053\" />\n      <mass value=\"4.448092\" />\n      <inertia\
+      \ ixx=\"0.006799\" ixy=\"0.000016\" ixz=\"0.004004\" iyy=\"0.246194\" iyz=\"\
+      0.000005\" izz=\"0.24479\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link3.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link3.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"foreArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-3.1415926535897932384626433832795 0\
+      \ 0\" xyz=\"0.647 0 0\" />\n    <parent link=\"upperArm_Link\" />\n    <child\
+      \ link=\"foreArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      133\" lower=\"-6.283185307179586476925286766559\" start_stop=\"207\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"2.5656\" />\n  </joint>\n  <link\
+      \ name=\"wrist1_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000047 0.009773 -0.005726\" />\n      <mass value=\"1.79166\" />\n      <inertia\
+      \ ixx=\"0.002457\" ixy=\"0.000004\" ixz=\"0.000001\" iyy=\"0.00159\" iyz=\"\
+      -0.000123\" izz=\"0.002183\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link4.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link4.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist1_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"3.1415926535897932384626433832795 0\
+      \ 1.5707963267948966192313216916398\" xyz=\"0.6005 0 0\" />\n    <parent link=\"\
+      foreArm_Link\" />\n    <child link=\"wrist1_Link\" />\n    <axis xyz=\"0 0 1\"\
+      \ />\n    <limit effort=\"49\" lower=\"-6.283185307179586476925286766559\" start_stop=\"\
+      66\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n\
+      \  <link name=\"wrist2_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\"\
+      \ xyz=\"-0.000038 -0.011278 -0.001539\" />\n      <mass value=\"1.628022\" />\n\
+      \      <inertia ixx=\"0.001951\" ixy=\"0.000003\" ixz=\"-0.000001\" iyy=\"0.001154\"\
+      \ iyz=\"0.000042\" izz=\"0.001931\" />\n    </inertial>\n    <visual>\n    \
+      \  <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link5.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link5.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist2_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 0\
+      \ 0\" xyz=\"0 0.1025 0\" />\n    <parent link=\"wrist1_Link\" />\n    <child\
+      \ link=\"wrist2_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      13.5\" lower=\"-6.283185307179586476925286766559\" start_stop=\"34\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"wrist3_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000022 0.0006 -0.017081\" />\n      <mass value=\"0.1978\" />\n      <inertia\
+      \ ixx=\"0.000118\" ixy=\"0\" ixz=\"0\" iyy=\"0.000112\" iyz=\"0.000001\" izz=\"\
+      0.000184\" />\n    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link6.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link6.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"wrist3_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"1.5707963267948966192313216916398 0 0\" xyz=\"0 -0.094\
+      \ 0\" />\n    <parent link=\"wrist2_Link\" />\n    <child link=\"wrist3_Link\"\
+      \ />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"13.5\" lower=\"-6.283185307179586476925286766559\"\
+      \ start_stop=\"34\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\"\
+      \ />\n  </joint>\n  <link name=\"world\" />\n  <joint name=\"world_joint\" type=\"\
+      fixed\">\n    <parent link=\"world\" />\n    <child link=\"base_link\" />\n\
+      \    <origin rpy=\"0.0 0.0 0.0\" xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <joint\
+      \ name=\"ee_fixed_joint\" type=\"fixed\">\n    <parent link=\"wrist3_Link\"\
+      \ />\n    <child link=\"ee_link\" />\n    <origin rpy=\"0.0 0.0 1.5707963267948966\"\
+      \ xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <link name=\"ee_link\">\n    <collision>\n\
+      \      <geometry>\n        <box size=\"0.01 0.01 0.01\" />\n      </geometry>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.01 0 0\" />\n    </collision>\n  </link>\n\
+      \  <transmission name=\"shoulder_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"shoulder_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"shoulder_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"foreArm_trans\"\
+      >\n    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      foreArm_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      foreArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"upperArm_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"upperArm_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"upperArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist1_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist1_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist1_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"wrist2_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"wrist2_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"wrist2_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist3_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist3_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist3_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <gazebo reference=\"shoulder_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"upperArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"foreArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist1_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist2_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist3_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"ee_link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo>\n    \n  </gazebo>\n  <ros2_control name=\"auboHardwareInterface\"\
+      \ type=\"system\">\n    <hardware><plugin>mock_components/GenericSystem</plugin></hardware><joint\
+      \ name=\"shoulder_joint\">\n      <command_interface name=\"position\">\n  \
+      \      <param name=\"min\">{-2*pi}</param>\n        <param name=\"max\">{2*pi}</param>\n\
+      \      </command_interface>\n      <command_interface name=\"velocity\" />\n\
+      \      <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.0</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"upperArm_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">-0.3</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"foreArm_joint\">\n \
+      \     <command_interface name=\"position\">\n        <param name=\"min\">-2.41</param>\n\
+      \        <param name=\"max\">2.41</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">1.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n    <joint name=\"\
+      wrist1_joint\">\n      <command_interface name=\"position\">\n        <param\
+      \ name=\"min\">-2.66</param>\n        <param name=\"max\">2.66</param>\n   \
+      \   </command_interface>\n      <command_interface name=\"velocity\" />\n  \
+      \    <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.2</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"wrist2_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">1.0</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"wrist3_joint\">\n  \
+      \    <command_interface name=\"position\">\n        <param name=\"min\">-2.23</param>\n\
+      \        <param name=\"max\">2.23</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">0.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n  </ros2_control>\n\
+      </robot>"
+servo_node:
+  ros__parameters:
+    moveit_servo:
+      cartesian_command_in_topic: ~/delta_twist_cmds
+      check_collisions: true
+      collision_check_rate: 10.0
+      command_in_type: speed_units
+      command_out_topic: /joint_trajectory_controller/joint_trajectory
+      command_out_type: trajectory_msgs/JointTrajectory
+      ee_frame_name: ee_link
+      hard_stop_singularity_threshold: 30.0
+      incoming_command_timeout: 0.1
+      is_primary_planning_scene_monitor: true
+      joint_command_in_topic: ~/delta_joint_cmds
+      joint_limit_margin: 0.1
+      joint_topic: /joint_states
+      leaving_singularity_threshold_multiplier: 2.0
+      low_latency_mode: false
+      lower_singularity_threshold: 17.0
+      move_group_name: manipulator
+      num_outgoing_halt_msgs_to_publish: 4
+      planning_frame: base_link
+      publish_joint_accelerations: false
+      publish_joint_positions: true
+      publish_joint_velocities: true
+      publish_period: 0.02
+      robot_link_command_frame: base_link
+      scale:
+        joint: 0.5
+        linear: 0.4
+        rotational: 0.8
+      scene_collision_proximity_threshold: 0.02
+      self_collision_proximity_threshold: 0.01
+      smoothing_filter_plugin_name: online_signal_smoothing::ButterworthFilterPlugin
+      status_topic: ~/status
+      use_gazebo: false
+    robot_description: "<robot name=\"aubo_robot\">\n  <dh_type type=\"modified\"\
+      \ />\n  <safety_para singularity_consistent=\"0.02 0.01 10 0.2 0.045 10\" />\n\
+      \  <friction_coeff value=\"0.65\" />\n  <link name=\"base_link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.000136 0.001601 0.018986\" />\n      <mass\
+      \ value=\"2.592\" />\n      <inertia ixx=\"0.008524\" ixy=\"-0.000001\" ixz=\"\
+      -0.000005\" iyy=\"0.007934\" iyz=\"-0.000081\" izz=\"0.015304\" />\n    </inertial>\n\
+      \    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n\
+      \        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link0.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link0.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <link name=\"shoulder_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.000004 0.005112 -0.026275\" />\n     \
+      \ <mass value=\"10.180139\" />\n      <inertia ixx=\"0.043326\" ixy=\"0.000003\"\
+      \ ixz=\"0.000003\" iyy=\"0.042233\" iyz=\"-0.001767\" izz=\"0.029902\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link1.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link1.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"shoulder_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"0 0 3.1415926535897932384626433832795\"\
+      \ xyz=\"0 0 0.1632\" />\n    <parent link=\"base_link\" />\n    <child link=\"\
+      shoulder_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"267\" lower=\"\
+      -6.283185307179586476925286766559\" start_stop=\"411\" upper=\"6.283185307179586476925286766559\"\
+      \ velocity=\"3.1416\" />\n  </joint>\n  <link name=\"upperArm_Link\">\n    <inertial>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0.231117 -0.000013 -0.022852\" />\n     \
+      \ <mass value=\"18.096361\" />\n      <inertia ixx=\"0.064904\" ixy=\"0.00003\"\
+      \ ixz=\"-0.033711\" iyy=\"1.524623\" iyz=\"0.000015\" izz=\"1.505664\" />\n\
+      \    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link2.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      0.89804 0.91765 0.92941 1\" />\n      </material>\n    </visual>\n    <collision>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh\
+      \ filename=\"package://aubo_description/meshes/aubo_i10/collision/link2.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"upperArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 -1.5707963267948966192313216916398\
+      \ 0\" xyz=\"0 0.2013 0\" />\n    <parent link=\"shoulder_Link\" />\n    <child\
+      \ link=\"upperArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      267\" lower=\"-6.283185307179586476925286766559\" start_stop=\"411\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"foreArm_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.41956 -0.000019 0.118053\" />\n      <mass value=\"4.448092\" />\n      <inertia\
+      \ ixx=\"0.006799\" ixy=\"0.000016\" ixz=\"0.004004\" iyy=\"0.246194\" iyz=\"\
+      0.000005\" izz=\"0.24479\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link3.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link3.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"foreArm_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-3.1415926535897932384626433832795 0\
+      \ 0\" xyz=\"0.647 0 0\" />\n    <parent link=\"upperArm_Link\" />\n    <child\
+      \ link=\"foreArm_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      133\" lower=\"-6.283185307179586476925286766559\" start_stop=\"207\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"2.5656\" />\n  </joint>\n  <link\
+      \ name=\"wrist1_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000047 0.009773 -0.005726\" />\n      <mass value=\"1.79166\" />\n      <inertia\
+      \ ixx=\"0.002457\" ixy=\"0.000004\" ixz=\"0.000001\" iyy=\"0.00159\" iyz=\"\
+      -0.000123\" izz=\"0.002183\" />\n    </inertial>\n    <visual>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link4.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link4.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist1_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"3.1415926535897932384626433832795 0\
+      \ 1.5707963267948966192313216916398\" xyz=\"0.6005 0 0\" />\n    <parent link=\"\
+      foreArm_Link\" />\n    <child link=\"wrist1_Link\" />\n    <axis xyz=\"0 0 1\"\
+      \ />\n    <limit effort=\"49\" lower=\"-6.283185307179586476925286766559\" start_stop=\"\
+      66\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n\
+      \  <link name=\"wrist2_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\"\
+      \ xyz=\"-0.000038 -0.011278 -0.001539\" />\n      <mass value=\"1.628022\" />\n\
+      \      <inertia ixx=\"0.001951\" ixy=\"0.000003\" ixz=\"-0.000001\" iyy=\"0.001154\"\
+      \ iyz=\"0.000042\" izz=\"0.001931\" />\n    </inertial>\n    <visual>\n    \
+      \  <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/visual/link5.DAE\" />\n      </geometry>\n\
+      \      <material name=\"\">\n        <color rgba=\"1 1 1 1\" />\n      </material>\n\
+      \    </visual>\n    <collision>\n      <origin rpy=\"0 0 0\" xyz=\"0 0 0\" />\n\
+      \      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/collision/link5.STL\"\
+      \ />\n      </geometry>\n    </collision>\n  </link>\n  <joint name=\"wrist2_joint\"\
+      \ type=\"revolute\">\n    <origin rpy=\"-1.5707963267948966192313216916398 0\
+      \ 0\" xyz=\"0 0.1025 0\" />\n    <parent link=\"wrist1_Link\" />\n    <child\
+      \ link=\"wrist2_Link\" />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"\
+      13.5\" lower=\"-6.283185307179586476925286766559\" start_stop=\"34\" upper=\"\
+      6.283185307179586476925286766559\" velocity=\"3.1416\" />\n  </joint>\n  <link\
+      \ name=\"wrist3_Link\">\n    <inertial>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0.000022 0.0006 -0.017081\" />\n      <mass value=\"0.1978\" />\n      <inertia\
+      \ ixx=\"0.000118\" ixy=\"0\" ixz=\"0\" iyy=\"0.000112\" iyz=\"0.000001\" izz=\"\
+      0.000184\" />\n    </inertial>\n    <visual>\n      <origin rpy=\"0 0 0\" xyz=\"\
+      0 0 0\" />\n      <geometry>\n        <mesh filename=\"package://aubo_description/meshes/aubo_i10/visual/link6.DAE\"\
+      \ />\n      </geometry>\n      <material name=\"\">\n        <color rgba=\"\
+      1 1 1 1\" />\n      </material>\n    </visual>\n    <collision>\n      <origin\
+      \ rpy=\"0 0 0\" xyz=\"0 0 0\" />\n      <geometry>\n        <mesh filename=\"\
+      package://aubo_description/meshes/aubo_i10/collision/link6.STL\" />\n      </geometry>\n\
+      \    </collision>\n  </link>\n  <joint name=\"wrist3_joint\" type=\"revolute\"\
+      >\n    <origin rpy=\"1.5707963267948966192313216916398 0 0\" xyz=\"0 -0.094\
+      \ 0\" />\n    <parent link=\"wrist2_Link\" />\n    <child link=\"wrist3_Link\"\
+      \ />\n    <axis xyz=\"0 0 1\" />\n    <limit effort=\"13.5\" lower=\"-6.283185307179586476925286766559\"\
+      \ start_stop=\"34\" upper=\"6.283185307179586476925286766559\" velocity=\"3.1416\"\
+      \ />\n  </joint>\n  <link name=\"world\" />\n  <joint name=\"world_joint\" type=\"\
+      fixed\">\n    <parent link=\"world\" />\n    <child link=\"base_link\" />\n\
+      \    <origin rpy=\"0.0 0.0 0.0\" xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <joint\
+      \ name=\"ee_fixed_joint\" type=\"fixed\">\n    <parent link=\"wrist3_Link\"\
+      \ />\n    <child link=\"ee_link\" />\n    <origin rpy=\"0.0 0.0 1.5707963267948966\"\
+      \ xyz=\"0.0 0.0 0.0\" />\n  </joint>\n  <link name=\"ee_link\">\n    <collision>\n\
+      \      <geometry>\n        <box size=\"0.01 0.01 0.01\" />\n      </geometry>\n\
+      \      <origin rpy=\"0 0 0\" xyz=\"-0.01 0 0\" />\n    </collision>\n  </link>\n\
+      \  <transmission name=\"shoulder_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"shoulder_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"shoulder_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"foreArm_trans\"\
+      >\n    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      foreArm_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      foreArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"upperArm_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"upperArm_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"upperArm_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist1_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist1_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist1_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <transmission name=\"wrist2_trans\">\n    <type>transmission_interface/SimpleTransmission</type>\n\
+      \    <joint name=\"wrist2_joint\">\n      <hardwareInterface />\n    </joint>\n\
+      \    <actuator name=\"wrist2_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n\
+      \    </actuator>\n  </transmission>\n  <transmission name=\"wrist3_trans\">\n\
+      \    <type>transmission_interface/SimpleTransmission</type>\n    <joint name=\"\
+      wrist3_joint\">\n      <hardwareInterface />\n    </joint>\n    <actuator name=\"\
+      wrist3_motor\">\n      <mechanicalReduction>1</mechanicalReduction>\n    </actuator>\n\
+      \  </transmission>\n  <gazebo reference=\"shoulder_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"upperArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"foreArm_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist1_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist2_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"wrist3_Link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo reference=\"ee_link\">\n    <selfCollide>true</selfCollide>\n\
+      \  </gazebo>\n  <gazebo>\n    \n  </gazebo>\n  <ros2_control name=\"auboHardwareInterface\"\
+      \ type=\"system\">\n    <hardware><plugin>mock_components/GenericSystem</plugin></hardware><joint\
+      \ name=\"shoulder_joint\">\n      <command_interface name=\"position\">\n  \
+      \      <param name=\"min\">{-2*pi}</param>\n        <param name=\"max\">{2*pi}</param>\n\
+      \      </command_interface>\n      <command_interface name=\"velocity\" />\n\
+      \      <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.0</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"upperArm_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">-0.3</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"foreArm_joint\">\n \
+      \     <command_interface name=\"position\">\n        <param name=\"min\">-2.41</param>\n\
+      \        <param name=\"max\">2.41</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">1.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n    <joint name=\"\
+      wrist1_joint\">\n      <command_interface name=\"position\">\n        <param\
+      \ name=\"min\">-2.66</param>\n        <param name=\"max\">2.66</param>\n   \
+      \   </command_interface>\n      <command_interface name=\"velocity\" />\n  \
+      \    <state_interface name=\"position\">\n        <param name=\"initial_value\"\
+      >0.2</param>\n      </state_interface>\n      <state_interface name=\"velocity\"\
+      \ />\n    </joint>\n    <joint name=\"wrist2_joint\">\n      <command_interface\
+      \ name=\"position\">\n        <param name=\"min\">{-2*pi}</param>\n        <param\
+      \ name=\"max\">{2*pi}</param>\n      </command_interface>\n      <command_interface\
+      \ name=\"velocity\" />\n      <state_interface name=\"position\">\n        <param\
+      \ name=\"initial_value\">1.0</param>\n      </state_interface>\n      <state_interface\
+      \ name=\"velocity\" />\n    </joint>\n    <joint name=\"wrist3_joint\">\n  \
+      \    <command_interface name=\"position\">\n        <param name=\"min\">-2.23</param>\n\
+      \        <param name=\"max\">2.23</param>\n      </command_interface>\n    \
+      \  <command_interface name=\"velocity\" />\n      <state_interface name=\"position\"\
+      >\n        <param name=\"initial_value\">0.0</param>\n      </state_interface>\n\
+      \      <state_interface name=\"velocity\" />\n    </joint>\n  </ros2_control>\n\
+      </robot>"
+    robot_description_kinematics:
+      manipulator:
+        kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+        kinematics_solver_search_resolution: 0.005
+        kinematics_solver_timeout: 0.05
+    robot_description_semantic: "<robot name=\"aubo_robot\">\n    <group name=\"manipulator\"\
+      >\n        <chain base_link=\"base_link\" tip_link=\"ee_link\" />\n    </group>\n\
+      \    <group_state name=\"all_zero\" group=\"manipulator\">\n        <joint name=\"\
+      shoulder_joint\" value=\"0\" />\n        <joint name=\"upperArm_joint\" value=\"\
+      0\" />\n        <joint name=\"foreArm_joint\" value=\"0\" />\n        <joint\
+      \ name=\"wrist1_joint\" value=\"0\" />\n        <joint name=\"wrist2_joint\"\
+      \ value=\"0\" />\n        <joint name=\"wrist3_joint\" value=\"0\" />\n    </group_state>\n\
+      \    <disable_collisions link1=\"ee_link\" link2=\"wrist3_Link\" reason=\"Adjacent\"\
+      \ />\n    <disable_collisions link1=\"foreArm_Link\" link2=\"upperArm_Link\"\
+      \ reason=\"Adjacent\" />\n    <disable_collisions link1=\"foreArm_Link\" link2=\"\
+      wrist1_Link\" reason=\"Adjacent\" />\n    <disable_collisions link1=\"shoulder_Link\"\
+      \ link2=\"upperArm_Link\" reason=\"Adjacent\" />\n    <disable_collisions link1=\"\
+      wrist2_Link\" link2=\"wrist3_Link\" reason=\"Adjacent\" />\n    <disable_collisions\
+      \ link1=\"base_link\" link2=\"shoulder_Link\" reason=\"Adjacent\" />\n    <disable_collisions\
+      \ link1=\"wrist1_Link\" link2=\"wrist2_Link\" reason=\"Adjacent\" />\n</robot>"
+    butterworth_filter_coeff: 1.5
