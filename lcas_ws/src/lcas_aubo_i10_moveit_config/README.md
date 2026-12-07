@@ -89,7 +89,7 @@ followed by --ros-args --params-file <parameter-file>.
 ## Next steps
 
 1. OMPL geometric path planning — PASS (initial case).
-2. Trajectory time parameterization.
+2. Trajectory time parameterization — PASS (initial case).
 3. Mock trajectory execution.
 4. RViz visualization.
 5. MoveIt Servo and online control.
@@ -139,5 +139,57 @@ Run:
 - No external obstacles or payload geometry.
 - Discrete collision validation, not continuous certification.
 - Planning volume warning observed.
-- Time parameterization remains pending.
+- Standalone TOTG regression passed under M1.4b; MoveGroup pipeline integration remains pending.
 - No physical robot commands issued.
+
+## M1.4b — Trajectory time parameterization
+
+Verified on Jetson AGX Orin, December 4, 2026.
+
+### Configuration
+
+- Algorithm: TimeOptimalTrajectoryGeneration (TOTG).
+- Joint velocity limit: 0.5 rad/s.
+- Joint acceleration limit: 1.0 rad/s^2.
+- Velocity and acceleration scaling: 0.2.
+- Effective velocity limit: 0.1 rad/s.
+- Effective acceleration limit: 0.2 rad/s^2.
+- Path tolerance: 0.001 rad.
+- Resampling interval: 0.05 s.
+- Minimum angle change: 0.0001 rad.
+
+### Verified results
+
+| Metric | Result |
+|---|---:|
+| OMPL planning time | 2611.59 ms |
+| Geometric waypoints | 35 |
+| Validated geometric states | 103 |
+| Retiming computation | 18.1228 ms |
+| Trajectory duration | 10.5006 s |
+| Timed waypoints | 212 |
+| Validated retimed states | 212 |
+| Peak velocity | 0.1 rad/s |
+| Peak acceleration | 0.2 rad/s^2 |
+
+All numerical acceptance criteria passed.
+
+### Reproduce
+
+Use test_planning with the following ROS parameters:
+
+- ompl: configuration from config/ompl_planning.yaml.
+- robot_description_planning: config/joint_limits.yaml.
+- retime: true.
+
+Setting retime to false preserves the original
+geometric planning example.
+
+### Limitations
+
+- Initial mock planning limits, not certified hardware limits.
+- Discrete collision and waypoint constraint validation.
+- Controller interpolation remains unverified.
+- No physical robot commands issued.
+- No hard real-time guarantees.
+

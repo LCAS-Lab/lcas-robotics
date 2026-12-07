@@ -1,0 +1,51 @@
+lcas_planning_test:
+  ros__parameters:
+    ompl:
+      planning_plugin: ompl_interface/OMPLPlanner
+      request_adapters: ''
+      planner_configs:
+        RRTConnectkConfigDefault:
+          type: geometric::RRTConnect
+          range: 0.0
+      manipulator:
+        planner_configs:
+        - RRTConnectkConfigDefault
+        default_planner_config: RRTConnectkConfigDefault
+        enforce_joint_model_state_space: true
+        longest_valid_segment_fraction: 0.001
+    robot_description_planning:
+      default_velocity_scaling_factor: 0.2
+      default_acceleration_scaling_factor: 0.2
+      joint_limits:
+        shoulder_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+        upperArm_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+        foreArm_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+        wrist1_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+        wrist2_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+        wrist3_joint:
+          has_velocity_limits: true
+          max_velocity: 0.5
+          has_acceleration_limits: true
+          max_acceleration: 1.0
+    retime: true
+    trajectory_csv: /tmp/aubo_i10_totg.csv
