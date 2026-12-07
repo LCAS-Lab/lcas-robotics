@@ -24,6 +24,9 @@ COMMANDS = {
 }
 
 
+MOVEIT_IDS = {"T004", "T005", "T006", "T007", "T008"}
+
+
 def load_manifest():
     data = json.loads(MANIFEST.read_text())
 
@@ -52,7 +55,7 @@ def main():
 
     selection.add_argument("--list", action="store_true")
     selection.add_argument(
-        "--group", choices=["smoke", "mock"]
+        "--group", choices=["smoke", "mock", "moveit", "kinematics", "collision", "planning", "totg"]
     )
 
     args = parser.parse_args()
@@ -65,7 +68,7 @@ def main():
         for test in tests:
             status = (
                 "READY"
-                if test["id"] in COMMANDS
+                if test["id"] in COMMANDS or test["id"] in MOVEIT_IDS
                 else "NOT CONNECTED"
             )
 
@@ -86,12 +89,21 @@ def main():
 
     selected = [
         test for test in tests
-        if test["group"] == args.group
+        if (test["group"] == args.group or
+            (args.group == "moveit" and test["id"] in MOVEIT_IDS))
         and test["profile"] == "functional"
     ]
 
     if not selected:
         raise RuntimeError("No functional tests selected")
+
+    if all(test["id"] in MOVEIT_IDS for test in selected):
+        return subprocess.run(
+            ["bash", "tests/moveit/run.sh"]
+            + [test["id"] for test in selected],
+            cwd=ROOT,
+            check=False,
+        ).returncode
 
     # Fail closed before executing an incomplete group.
     for test in selected:

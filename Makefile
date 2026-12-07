@@ -103,3 +103,21 @@ test-smoke:
 
 test-mock:
 	@python3 tests/run_all.py --group mock
+
+# M1.9 MoveIt numerical regressions (shared clean build)
+.PHONY: test-moveit test-kinematics test-collision test-planning test-totg
+
+test-moveit:
+	@python3 tests/run_all.py --group moveit
+
+test-kinematics:
+	@python3 tests/run_all.py --group kinematics
+
+test-collision:
+	@python3 tests/run_all.py --group collision
+
+test-planning:
+	@python3 tests/run_all.py --group planning
+
+test-totg:
+	@python3 tests/run_all.py --group totg
