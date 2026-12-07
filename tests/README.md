@@ -38,6 +38,9 @@ parameters, trajectory CSV (when selected), result records and SHA-256 checksums
 The runner reports failure for an unsuccessful or incomplete required test.
 
 T011–T014 are not connected and are excluded from the functional suite.
+Historical T011/T012 source recovery is documented in
+[experiments/servo/historical_m1.6c](../experiments/servo/historical_m1.6c/README.md).
+Those probes are not current runnable regression entrypoints.
 Servo runs the original JointJog script (copied byte-for-byte from historical
 RViz evidence) after the existing mock readiness guard. It requires network
 isolation, GenericSystem, normal Servo status, bounded motion and stop service

@@ -108,14 +108,22 @@
       "name": "Servo frequency response",
       "group": "servo",
       "profile": "extended",
-      "status": "pending_recovery"
+      "status": "recovered_not_qualified",
+      "sources": [
+        "experiments/servo/historical_m1.6c/test_servo_frequency.py"
+      ]
     },
     {
       "id": "T012",
       "name": "Controller dynamics",
       "group": "servo",
       "profile": "extended",
-      "status": "pending_recovery"
+      "status": "recovered_not_qualified",
+      "sources": [
+        "experiments/servo/historical_m1.6c/test_accumulated_controller.py",
+        "experiments/servo/historical_m1.6c/test_controller_horizon.py",
+        "experiments/servo/historical_m1.6c/test_direct_controller.py"
+      ]
     },
     {
       "id": "T013",
