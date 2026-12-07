@@ -1,0 +1,15 @@
+[INFO] [1796678950.724301272] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.00097207 seconds
+[INFO] [1796678950.724336805] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796678950.724342436] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+=== FK-IK regression ===
+Tested: 50
+Rejected reference states: 0
+IK solved: 50
+Accurate and in bounds: 50
+Colliding IK solutions: 0
+Max position error [m]: 0.000009735
+Max orientation error [rad]: 0.000007114
+Mean IK time [ms]: 0.026933900
+Max IK time [ms]: 0.078442000
+PASS: Local FK-IK consistency regression

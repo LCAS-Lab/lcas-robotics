@@ -1,0 +1,20 @@
+{
+  "utc": "2026-12-07T21:28:49.111707+00:00",
+  "git_commit": "30c866a51258c4b65aa8995a121a9abda03abe19",
+  "git_status": "",
+  "architecture": "amd64",
+  "host": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "selected": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010"
+  ],
+  "profile": "functional"
+}

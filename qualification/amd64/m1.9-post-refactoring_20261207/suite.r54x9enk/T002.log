@@ -1,0 +1,53 @@
+make[1]: Entering directory '/home/yoonlabhome/Works/lcas-robotics'
+aubo_description: /ws/install/aubo_description
+aubo_dashboard_msgs: /ws/install/aubo_dashboard_msgs
+aubo_msgs: /ws/install/aubo_msgs
+aubo_ros2_driver: /ws/install/aubo_ros2_driver
+	linux-vdso.so.1 (0x00007ffc41ff9000)
+	libaubo_sdk.so => /opt/aubo-sdk/lib/libaubo_sdk.so (0x000074cc7046e000)
+	libclass_loader.so => /opt/ros/humble/lib/libclass_loader.so (0x000074cc7045b000)
+	librclcpp_lifecycle.so => /opt/ros/humble/lib/librclcpp_lifecycle.so (0x000074cc70418000)
+	libconsole_bridge.so.1.0 => /lib/x86_64-linux-gnu/libconsole_bridge.so.1.0 (0x000074cc703ed000)
+	librclcpp.so => /opt/ros/humble/lib/librclcpp.so (0x000074cc701f5000)
+	librcutils.so => /opt/ros/humble/lib/librcutils.so (0x000074cc701dd000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000074cc6ffb1000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000074cc6ff91000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000074cc6fd68000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x000074cc6fd61000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000074cc6fc7a000)
+	/lib64/ld-linux-x86-64.so.2 (0x000074cc709cf000)
+	librcpputils.so => /opt/ros/humble/lib/librcpputils.so (0x000074cc6fc6c000)
+	librcl_lifecycle.so => /opt/ros/humble/lib/librcl_lifecycle.so (0x000074cc6fc62000)
+	liblifecycle_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_cpp.so (0x000074cc6fc5a000)
+	liblifecycle_msgs__rosidl_typesupport_c.so => /opt/ros/humble/lib/liblifecycle_msgs__rosidl_typesupport_c.so (0x000074cc6fc53000)
+	librcl.so => /opt/ros/humble/lib/librcl.so (0x000074cc6fc13000)
+	libtracetools.so => /opt/ros/humble/lib/libtracetools.so (0x000074cc6fc0e000)
+	liblibstatistics_collector.so => /opt/ros/humble/lib/liblibstatistics_collector.so (0x000074cc6fc07000)
+	librcl_yaml_param_parser.so => /opt/ros/humble/lib/librcl_yaml_param_parser.so (0x000074cc6fbfb000)
+	librosgraph_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/librosgraph_msgs__rosidl_typesupport_cpp.so (0x000074cc6fbf5000)
+	libstatistics_msgs__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/libstatistics_msgs__rosidl_typesupport_cpp.so (0x000074cc6fbee000)
+	librmw_implementation.so => /opt/ros/humble/lib/librmw_implementation.so (0x000074cc6fbe1000)
+	libament_index_cpp.so => /opt/ros/humble/lib/libament_index_cpp.so (0x000074cc6fbd6000)
+	librcl_logging_interface.so => /opt/ros/humble/lib/librcl_logging_interface.so (0x000074cc6fbd1000)
+	librmw.so => /opt/ros/humble/lib/librmw.so (0x000074cc6fbc5000)
+	librcl_interfaces__rosidl_typesupport_cpp.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_cpp.so (0x000074cc6fbba000)
+	liblifecycle_msgs__rosidl_generator_c.so => /opt/ros/humble/lib/liblifecycle_msgs__rosidl_generator_c.so (0x000074cc6fba8000)
+	librosidl_runtime_c.so => /opt/ros/humble/lib/librosidl_runtime_c.so (0x000074cc6fb9d000)
+	librosidl_typesupport_cpp.so => /opt/ros/humble/lib/librosidl_typesupport_cpp.so (0x000074cc6fb97000)
+	librosidl_typesupport_c.so => /opt/ros/humble/lib/librosidl_typesupport_c.so (0x000074cc6fb91000)
+	librcl_logging_spdlog.so => /opt/ros/humble/lib/librcl_logging_spdlog.so (0x000074cc6fb89000)
+	librcl_interfaces__rosidl_typesupport_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_typesupport_c.so (0x000074cc6fb7e000)
+	librcl_interfaces__rosidl_generator_c.so => /opt/ros/humble/lib/librcl_interfaces__rosidl_generator_c.so (0x000074cc6fb62000)
+	libyaml.so => /opt/ros/humble/lib/libyaml.so (0x000074cc6fb40000)
+	libspdlog.so.1 => /lib/x86_64-linux-gnu/libspdlog.so.1 (0x000074cc6fac5000)
+	libbuiltin_interfaces__rosidl_generator_c.so => /opt/ros/humble/lib/libbuiltin_interfaces__rosidl_generator_c.so (0x000074cc6fac0000)
+	libfmt.so.8 => /lib/x86_64-linux-gnu/libfmt.so.8 (0x000074cc6fa9d000)
+PASS: AUBO package and SDK linkage checks
+/opt/ros/humble
+/opt/ros/humble
+/opt/ros/humble
+/opt/ros/humble
+/opt/ros/humble
+CUDA device count: 1
+ROS package discovery and CUDA smoke checks passed.
+make[1]: Leaving directory '/home/yoonlabhome/Works/lcas-robotics'

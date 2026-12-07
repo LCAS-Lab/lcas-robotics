@@ -1,0 +1,107 @@
+{
+  "utc": "2026-12-07T21:28:49.111707+00:00",
+  "git_commit": "30c866a51258c4b65aa8995a121a9abda03abe19",
+  "git_status": "",
+  "architecture": "amd64",
+  "host": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "selected": [
+    "T001",
+    "T002",
+    "T003",
+    "T004",
+    "T005",
+    "T006",
+    "T007",
+    "T008",
+    "T009",
+    "T010"
+  ],
+  "profile": "functional",
+  "batches": [
+    {
+      "ids": [
+        "T001"
+      ],
+      "statuses": {
+        "T001": "PASS"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 0.011,
+      "log": "T001.log",
+      "backend_evidence": null
+    },
+    {
+      "ids": [
+        "T002"
+      ],
+      "statuses": {
+        "T002": "PASS"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 2.898,
+      "log": "T002.log",
+      "backend_evidence": null
+    },
+    {
+      "ids": [
+        "T003"
+      ],
+      "statuses": {
+        "T003": "PASS"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 6.435,
+      "log": "T003.log",
+      "backend_evidence": null
+    },
+    {
+      "ids": [
+        "T004",
+        "T005",
+        "T006",
+        "T007",
+        "T008"
+      ],
+      "statuses": {
+        "T004": "PASS",
+        "T005": "PASS",
+        "T006": "PASS",
+        "T007": "PASS",
+        "T008": "PASS"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 15.81,
+      "log": "T004-T005-T006-T007-T008.log",
+      "backend_evidence": "/home/yoonlabhome/Works/lcas-robotics/outputs/regression/amd64/moveit.NvH4Dym4"
+    },
+    {
+      "ids": [
+        "T009",
+        "T010"
+      ],
+      "statuses": {
+        "T009": "PASS",
+        "T010": "PASS"
+      },
+      "exit_code": 0,
+      "elapsed_seconds": 29.645,
+      "log": "T009-T010.log",
+      "backend_evidence": "/home/yoonlabhome/Works/lcas-robotics/outputs/regression/amd64/servo.O6blFFH3"
+    }
+  ],
+  "results": {
+    "T001": "PASS",
+    "T002": "PASS",
+    "T003": "PASS",
+    "T004": "PASS",
+    "T005": "PASS",
+    "T006": "PASS",
+    "T007": "PASS",
+    "T008": "PASS",
+    "T009": "PASS",
+    "T010": "PASS"
+  },
+  "passed": 10,
+  "total": 10,
+  "status": "PASS"
+}
