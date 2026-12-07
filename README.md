@@ -2,11 +2,11 @@
 
 Modular robotics research platform integrating ROS 2, NVIDIA Isaac ROS, MoveIt 2, robot hardware, simulation, perception, and advanced motion control.
 
-**Status: M1 — consolidated software baseline candidate.** Mock hardware, MoveIt, OMPL, TOTG and Servo qualified. Physical MoveIt integration pending.
+**Status: M1.9 — unified mock functional regression baseline.** Native ARM64 and AMD64 both passed T001–T010. Physical MoveIt integration remains pending. See [M1.9 qualification](docs/QUALIFICATION_M1_9.md).
 
 ## Architecture
 
-- Docker foundation: NVIDIA Isaac ROS 3.2 / ROS 2 Humble (candidate pending host qualification).
+- Docker foundation: NVIDIA Isaac ROS 3.2 / ROS 2 Humble (native ARM64 and AMD64 candidate images qualified on the recorded hosts).
 - Vendor underlay: independently cloned, pinned third-party ROS packages.
 - LCAS overlay: laboratory-owned ROS packages, configurations, and experiments.
 
@@ -39,7 +39,7 @@ make verify
 make shell
 ```
 
-These targets do not launch robot drivers or execute motion. The development shell has no external network by default. The candidate image must be qualified on Jetson before adding the vendor driver.
+These targets do not launch robot drivers or execute motion. The development shell has no external network by default. Qualify a new host or rebuilt candidate image before relying on it.
 
 Later, `make fetch-vendor` retrieves the pinned AUBO source without building or launching it. No new Git submodules are used by this integration repository. Vendor-internal submodules remain governed by their upstream repositories.
 

@@ -17,7 +17,9 @@
 - M1.4b: Standalone TOTG and CSV export — PASS.
 - M1.5: Mock trajectory execution and RViz.
 - M1.6: Mock MoveIt Servo — PASS.
-- M1.7: Repository consolidation — regression pending.
+- M1.7: Reusable isolated mock Servo launch and keyboard control — initial AMD64 qualification passed.
+- M1.9: Unified functional regression, source separation, historical source recovery and common main — PASS for mock functional scope on ARM64 and AMD64. See [qualification](QUALIFICATION_M1_9.md).
+- Physical integration remains a separate, unqualified lane.
 
 ## Future research milestones
 

@@ -57,5 +57,9 @@ executable. Functional tests do not establish physical robot safety or
 hard real-time performance. ARM64 MoveIt backend passed at e7e30d0 (T004–T008, 15/15 evidence
 checksums). The full functional suite passed on ARM64 at 7cb9cd5 (10/10, 101.341 s,
 clean working tree), preserved in qualification/arm64/m1.9-unified_20261207.
-The source relocation requires requalification on ARM64 and AMD64. Launch shutdown exit-code propagation,
-complete timeout management and extended experiments remain follow-up work.
+After source relocation, ARM64 at d118c8e and AMD64 at 30c866a both passed
+T001–T010. AMD64 repeated the suite after historical source recovery at
+1e97f6e (10/10 PASS). See [M1.9 qualification](../docs/QUALIFICATION_M1_9.md)
+for precise commit and evidence references. Launch shutdown exit-code
+propagation, complete timeout management and extended experiments remain
+follow-up work.
