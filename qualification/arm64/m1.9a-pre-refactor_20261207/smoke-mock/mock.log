@@ -1,0 +1,48 @@
+Mock candidate image: sha256:d8b9d79dd035937e5603426c94ad966d822ab7633e7ee3434aa8d19a68062bd1
+PASS: active mock plugin and 12+12 interfaces
+[INFO] [1796675120.884667843] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[INFO] [1796675120.901884578] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [1796675121.828160110] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1796675123.863878980] [spawner_joint_trajectory_controller]: [94mLoaded [1mjoint_trajectory_controller[0m
+[INFO] [1796675123.898223265] [spawner_joint_trajectory_controller]: [92mConfigured and activated [1mjoint_trajectory_controller[0m
+PASS: joint state [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS: active mock plugin and 12+12 interfaces
+PASS: trajectory action SUCCEEDED, error_code=0
+PASS: joint state [0.1, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS: mock functional regression; no physical robot qualification
+[WARN] [1796675120.144637657] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[INFO] [1796675120.145027328] [resource_manager]: Loading hardware 'auboHardwareInterface' 
+[INFO] [1796675120.145535688] [resource_manager]: Initialize hardware 'auboHardwareInterface' 
+[INFO] [1796675120.145610345] [resource_manager]: Successful initialization of hardware 'auboHardwareInterface'
+[INFO] [1796675120.145690219] [resource_manager]: 'configure' hardware 'auboHardwareInterface' 
+[INFO] [1796675120.145706795] [resource_manager]: Successful 'configure' of hardware 'auboHardwareInterface'
+[INFO] [1796675120.145720267] [resource_manager]: 'activate' hardware 'auboHardwareInterface' 
+[INFO] [1796675120.145729483] [resource_manager]: Successful 'activate' of hardware 'auboHardwareInterface'
+[WARN] [1796675120.150351961] [controller_manager]: Could not enable FIFO RT scheduling policy
+[INFO] [1796675120.844169950] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1796675120.885796598] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[INFO] [1796675120.885958936] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1796675123.837541101] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[WARN] [1796675123.856233669] [joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[INFO] [1796675123.866395662] [controller_manager]: Configuring controller 'joint_trajectory_controller'
+[INFO] [1796675123.866944760] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[INFO] [1796675123.867066650] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[INFO] [1796675123.867165211] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[INFO] [1796675123.869027162] [joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[INFO] [1796675123.872678295] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [1796675124.355370987] [joint_trajectory_controller]: Received new action goal
+[INFO] [1796675124.355579630] [joint_trajectory_controller]: Accepted new action goal
+[INFO] [1796675128.360856050] [joint_trajectory_controller]: Goal reached, success!
+[INFO] [1796675128.418804759] [rclcpp]: signal_handler(signum=15)
+[INFO] [1796675128.419089308] [controller_manager]: Shutdown request received....
+[INFO] [1796675128.419244799] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1796675128.419342880] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1796675128.419427746] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1796675128.419492355] [controller_manager]: Deactivating controller 'joint_trajectory_controller'
+[INFO] [1796675128.419557220] [controller_manager]: Shutting down controller 'joint_trajectory_controller'
+[INFO] [1796675128.419620869] [resource_manager]: 'deactivate' hardware 'auboHardwareInterface' 
+[INFO] [1796675128.419657029] [resource_manager]: Successful 'deactivate' of hardware 'auboHardwareInterface'
+[INFO] [1796675128.419673190] [resource_manager]: 'shutdown' hardware 'auboHardwareInterface' 
+[INFO] [1796675128.419688614] [resource_manager]: Successful 'shutdown' of hardware 'auboHardwareInterface'
+[INFO] [1796675128.419701638] [controller_manager]: Shutting down the controller manager.
+

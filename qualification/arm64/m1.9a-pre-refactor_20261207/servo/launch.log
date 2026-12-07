@@ -1,0 +1,79 @@
+[INFO] [launch]: All log files can be found below /tmp/.ros/log/2026-12-07-20-29-30-393581-54df3df4e81f-213
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: LCAS: Starting isolated mock environment
+[INFO] [aubo_ros2_control_node-1]: process started with pid [219]
+[INFO] [robot_state_publisher-2]: process started with pid [221]
+[INFO] [spawner-3]: process started with pid [223]
+[robot_state_publisher-2] [INFO] [1796675370.718665493] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796675370.718816365] [robot_state_publisher]: got segment ee_link
+[robot_state_publisher-2] [INFO] [1796675370.718833100] [robot_state_publisher]: got segment foreArm_Link
+[robot_state_publisher-2] [INFO] [1796675370.718842124] [robot_state_publisher]: got segment shoulder_Link
+[robot_state_publisher-2] [INFO] [1796675370.718849547] [robot_state_publisher]: got segment upperArm_Link
+[robot_state_publisher-2] [INFO] [1796675370.718855819] [robot_state_publisher]: got segment world
+[robot_state_publisher-2] [INFO] [1796675370.718862155] [robot_state_publisher]: got segment wrist1_Link
+[robot_state_publisher-2] [INFO] [1796675370.718868458] [robot_state_publisher]: got segment wrist2_Link
+[robot_state_publisher-2] [INFO] [1796675370.718874666] [robot_state_publisher]: got segment wrist3_Link
+[aubo_ros2_control_node-1] [WARN] [1796675370.727404768] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[aubo_ros2_control_node-1] [INFO] [1796675370.727743343] [resource_manager]: Loading hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796675370.728303347] [resource_manager]: Initialize hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796675370.728379343] [resource_manager]: Successful initialization of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [INFO] [1796675370.728449676] [resource_manager]: 'configure' hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796675370.728462219] [resource_manager]: Successful 'configure' of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [INFO] [1796675370.728471723] [resource_manager]: 'activate' hardware 'auboHardwareInterface' 
+[aubo_ros2_control_node-1] [INFO] [1796675370.728477706] [resource_manager]: Successful 'activate' of hardware 'auboHardwareInterface'
+[aubo_ros2_control_node-1] [WARN] [1796675370.733132546] [controller_manager]: Could not enable FIFO RT scheduling policy
+[spawner-3] [INFO] [1796675371.114785964] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[aubo_ros2_control_node-1] [INFO] [1796675371.368259916] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-3] [INFO] [1796675371.385514096] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[aubo_ros2_control_node-1] [INFO] [1796675371.387083938] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[aubo_ros2_control_node-1] [INFO] [1796675371.387331989] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[spawner-3] [INFO] [1796675371.410156515] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [spawner-3]: process has finished cleanly [pid 223]
+[INFO] [launch.user]: LCAS PASS: Joint state broadcaster
+[INFO] [spawner-4]: process started with pid [283]
+[spawner-4] [INFO] [1796675372.052361583] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[aubo_ros2_control_node-1] [INFO] [1796675374.356855997] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[aubo_ros2_control_node-1] [WARN] [1796675374.381780714] [joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-4] [INFO] [1796675374.386601243] [spawner_joint_trajectory_controller]: [94mLoaded [1mjoint_trajectory_controller[0m
+[aubo_ros2_control_node-1] [INFO] [1796675374.389372050] [controller_manager]: Configuring controller 'joint_trajectory_controller'
+[aubo_ros2_control_node-1] [INFO] [1796675374.390470427] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[aubo_ros2_control_node-1] [INFO] [1796675374.390575158] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[aubo_ros2_control_node-1] [INFO] [1796675374.390652146] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[aubo_ros2_control_node-1] [INFO] [1796675374.392572819] [joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[aubo_ros2_control_node-1] [INFO] [1796675374.396281211] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[spawner-4] [INFO] [1796675374.420762431] [spawner_joint_trajectory_controller]: [92mConfigured and activated [1mjoint_trajectory_controller[0m
+[INFO] [spawner-4]: process has finished cleanly [pid 283]
+[INFO] [launch.user]: LCAS PASS: Joint trajectory controller
+[INFO] [verify_mock.py-5]: process started with pid [317]
+[verify_mock.py-5] PASS: Network and ROS isolation
+[verify_mock.py-5] PASS: Active GenericSystem hardware
+[verify_mock.py-5] PASS: 12 command and 12 state interfaces
+[verify_mock.py-5] PASS: Six claimed position interfaces
+[verify_mock.py-5] PASS: Both controllers active
+[verify_mock.py-5] PASS: Controller update rate = 200 Hz
+[verify_mock.py-5] Joint positions [rad]: [0.0, -0.3, 1.0, 0.2, 1.0, 0.0]
+[verify_mock.py-5] Joint velocities [rad/s]: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+[verify_mock.py-5] PASS: Fresh and finite feedback
+[verify_mock.py-5] PASS: Qualified initial posture
+[verify_mock.py-5] PASS: Stationary mock robot
+[verify_mock.py-5] 
+[verify_mock.py-5] MOCK READINESS PASS
+[INFO] [verify_mock.py-5]: process has finished cleanly [pid 317]
+[INFO] [launch.user]: LCAS PASS: Mock readiness verification
+[INFO] [servo_node_main-6]: process started with pid [343]
+[servo_node_main-6] [WARN] [1796675375.665353995] [moveit_servo.servo_node]: Intra-process communication is disabled, consider enabling it by adding: 
+[servo_node_main-6] extra_arguments=[{'use_intra_process_comms' : True}]
+[servo_node_main-6] to the Servo composable node in the launch file
+[servo_node_main-6] [INFO] [1796675375.671446014] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.00274009 seconds
+[servo_node_main-6] [INFO] [1796675375.671505307] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[servo_node_main-6] [INFO] [1796675375.671518138] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[servo_node_main-6] [INFO] [1796675375.702755666] [moveit_ros.current_state_monitor]: Listening to joint states on topic '/joint_states'
+[servo_node_main-6] [INFO] [1796675375.708916450] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Listening to '/attached_collision_object' for attached collision objects
+[servo_node_main-6] [INFO] [1796675375.708956416] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Starting planning scene monitor
+[servo_node_main-6] [INFO] [1796675375.710354427] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Listening to '/planning_scene'
+[servo_node_main-6] [INFO] [1796675375.710387417] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Starting world geometry update monitor for collision objects, attached objects, octomap updates.
+[servo_node_main-6] [INFO] [1796675375.710757479] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Listening to 'collision_object'
+[servo_node_main-6] [INFO] [1796675375.711134324] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Listening to 'planning_scene_world' for planning scene world geometry
+[servo_node_main-6] [WARN] [1796675375.712023944] [moveit.ros.occupancy_map_monitor.middleware_handle]: Resolution not specified for Octomap. Assuming resolution = 0.1 instead
+[servo_node_main-6] [ERROR] [1796675375.712053351] [moveit.ros.occupancy_map_monitor.middleware_handle]: No 3D sensor plugin(s) defined for octomap updates
+[servo_node_main-6] [INFO] [1796675375.713948649] [moveit_ros.planning_scene_monitor.planning_scene_monitor]: Publishing maintained planning scene on '/servo_node/publish_planning_scene'

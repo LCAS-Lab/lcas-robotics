@@ -1,0 +1,126 @@
+[INFO] [1796675237.830146129] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796675237.830225298] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+=== Robot model ===
+Name: aubo_robot
+Frame: world
+
+=== Planning group ===
+Variables: 6
+shoulder_joint
+upperArm_joint
+foreArm_joint
+wrist1_joint
+wrist2_joint
+wrist3_joint
+
+=== Loaded collision geometry ===
+base_link: 1 shape(s)
+shoulder_Link: 1 shape(s)
+upperArm_Link: 1 shape(s)
+foreArm_Link: 1 shape(s)
+wrist1_Link: 1 shape(s)
+wrist2_Link: 1 shape(s)
+wrist3_Link: 1 shape(s)
+ee_link: 1 shape(s)
+
+=== State: all_zero ===
+End-effector transform:
+-0.000000 -1.000000  0.000000 -0.000000
+ 0.000000 -0.000000 -1.000000 -0.295300
+ 1.000000 -0.000000  0.000000  1.513200
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== State: J1_offset ===
+End-effector transform:
+-0.000000 -0.995004  0.099833  0.029481
+ 0.000000 -0.099833 -0.995004 -0.293825
+ 1.000000 -0.000000  0.000000  1.513200
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== State: bent_arm ===
+End-effector transform:
+ 0.891207 -0.245079  0.381688  0.897046
+ 0.000000 -0.841471 -0.540302 -0.252088
+ 0.453596  0.481521 -0.749925  0.917936
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== Base-shoulder clearance sweep ===
+Joint range [rad]: -6.283185307 to 6.283185307
+Samples: 1441
+Minimum clearance [m]: 0.000199997
+Maximum clearance [m]: 0.000199997
+Collision samples: 0
+
+=== Wrist1-wrist2 clearance sweep ===
+Joint range [rad]: -6.283185307 to 6.283185307
+Samples: 1441
+Minimum clearance [m]: 0.000200001
+Maximum clearance [m]: 0.000200001
+Collision samples: 0
+
+=== Candidate ACM clearance ===
+State: all_zero
+Next closest pair: foreArm_Link <-> wrist2_Link
+Next clearance [m]: 0.020042042
+Collision: 0
+State: J1_offset
+Next closest pair: foreArm_Link <-> wrist2_Link
+Next clearance [m]: 0.020042042
+Collision: 0
+State: bent_arm
+Next closest pair: wrist2_Link <-> ee_link
+Next clearance [m]: 0.025999999
+Collision: 0
+
+=== Randomized collision regression ===
+First colliding sample: 2.755508 -3.136700 3.092656 0.738158 0.701538 -3.097194 
+Samples: 1000
+Raw collision states: 1000
+Filtered collision states: 140
+Filtered collision-free states: 860
+Observed retained collision pairs:
+  base_link <-> foreArm_Link
+  ee_link <-> foreArm_Link
+  ee_link <-> upperArm_Link
+  foreArm_Link <-> shoulder_Link
+  foreArm_Link <-> wrist3_Link
+  upperArm_Link <-> wrist1_Link
+  upperArm_Link <-> wrist2_Link
+  upperArm_Link <-> wrist3_Link
+PASS: 1000/1000 pair-set comparisons
+PASS: 1000/1000 candidate ACM comparisons
+PASS: Positive and negative collision samples
+
+PASS: Robot model inspection completed.
+Collision qualification remains pending.

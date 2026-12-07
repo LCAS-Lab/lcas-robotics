@@ -1,0 +1,16 @@
+lcas_planning_test:
+  ros__parameters:
+    ompl:
+      manipulator:
+        default_planner_config: RRTConnectkConfigDefault
+        enforce_joint_model_state_space: true
+        longest_valid_segment_fraction: 0.001
+        planner_configs:
+        - RRTConnectkConfigDefault
+      planner_configs:
+        RRTConnectkConfigDefault:
+          range: 0.0
+          type: geometric::RRTConnect
+      planning_plugin: ompl_interface/OMPLPlanner
+      request_adapters: ''
+    retime: false
