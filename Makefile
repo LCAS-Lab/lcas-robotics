@@ -91,3 +91,15 @@ integrated-shell:
 
 integrated-shell-gui:
 	@bash scripts/docker.sh integrated-shell-gui
+
+# M1.9 unified regression interface
+.PHONY: test-list test-smoke test-mock
+
+test-list:
+	@python3 tests/run_all.py --list
+
+test-smoke:
+	@python3 tests/run_all.py --group smoke
+
+test-mock:
+	@python3 tests/run_all.py --group mock

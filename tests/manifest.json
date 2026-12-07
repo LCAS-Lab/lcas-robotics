@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "suite": "LCAS Robotics",
+  "architectures": ["arm64", "amd64"],
+  "default_profile": "functional",
+  "safety": {
+    "network": "none",
+    "ros_localhost_only": true,
+    "ros_domain_id": 72,
+    "physical_hardware_allowed": false
+  },
+  "tests": [
+    {
+      "id": "T001",
+      "name": "Shell syntax",
+      "group": "smoke",
+      "profile": "functional",
+      "backend": "host",
+      "entrypoint": "make check"
+    },
+    {
+      "id": "T002",
+      "name": "Integrated environment smoke",
+      "group": "smoke",
+      "profile": "functional",
+      "backend": "docker",
+      "entrypoint": "make integrated-verify"
+    },
+    {
+      "id": "T003",
+      "name": "Mock trajectory",
+      "group": "mock",
+      "profile": "functional",
+      "backend": "docker",
+      "entrypoint": "make integrated-test-mock"
+    },
+    {
+      "id": "T004",
+      "name": "Robot model and forward kinematics",
+      "group": "kinematics",
+      "profile": "functional",
+      "backend": "moveit",
+      "entrypoint": "inspect_model"
+    },
+    {
+      "id": "T005",
+      "name": "Collision and ACM regression",
+      "group": "collision",
+      "profile": "functional",
+      "backend": "moveit",
+      "entrypoint": "inspect_model"
+    },
+    {
+      "id": "T006",
+      "name": "Inverse kinematics",
+      "group": "kinematics",
+      "profile": "functional",
+      "backend": "moveit",
+      "entrypoint": "test_ik"
+    },
+    {
+      "id": "T007",
+      "name": "OMPL geometric planning",
+      "group": "planning",
+      "profile": "functional",
+      "backend": "moveit",
+      "entrypoint": "test_planning",
+      "retime": false
+    },
+    {
+      "id": "T008",
+      "name": "TOTG trajectory retiming",
+      "group": "totg",
+      "profile": "functional",
+      "backend": "moveit",
+      "entrypoint": "test_planning",
+      "retime": true
+    },
+    {
+      "id": "T009",
+      "name": "Servo mock readiness",
+      "group": "servo",
+      "profile": "functional",
+      "backend": "servo",
+      "entrypoint": "verify_mock.py"
+    },
+    {
+      "id": "T010",
+      "name": "Servo JointJog",
+      "group": "servo",
+      "profile": "functional",
+      "backend": "servo",
+      "entrypoint": "joint_demo.py"
+    },
+    {
+      "id": "T011",
+      "name": "Servo frequency response",
+      "group": "servo",
+      "profile": "extended",
+      "status": "pending_recovery"
+    },
+    {
+      "id": "T012",
+      "name": "Controller dynamics",
+      "group": "servo",
+      "profile": "extended",
+      "status": "pending_recovery"
+    },
+    {
+      "id": "T013",
+      "name": "Keyboard and RViz",
+      "group": "servo",
+      "profile": "manual"
+    },
+    {
+      "id": "T014",
+      "name": "Physical integration",
+      "group": "physical",
+      "profile": "physical",
+      "status": "disabled"
+    }
+  ]
+}
