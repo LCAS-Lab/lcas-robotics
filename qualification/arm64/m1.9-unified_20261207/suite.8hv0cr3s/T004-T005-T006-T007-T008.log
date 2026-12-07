@@ -1,0 +1,220 @@
+=== Clean MoveIt build ===
+Starting >>> lcas_aubo_i10_moveit_config
+Finished <<< lcas_aubo_i10_moveit_config [19.3s]
+
+Summary: 1 package finished [19.9s]
+[INFO] [1796676459.475105864] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796676459.475189448] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+=== Robot model ===
+Name: aubo_robot
+Frame: world
+
+=== Planning group ===
+Variables: 6
+shoulder_joint
+upperArm_joint
+foreArm_joint
+wrist1_joint
+wrist2_joint
+wrist3_joint
+
+=== Loaded collision geometry ===
+base_link: 1 shape(s)
+shoulder_Link: 1 shape(s)
+upperArm_Link: 1 shape(s)
+foreArm_Link: 1 shape(s)
+wrist1_Link: 1 shape(s)
+wrist2_Link: 1 shape(s)
+wrist3_Link: 1 shape(s)
+ee_link: 1 shape(s)
+
+=== State: all_zero ===
+End-effector transform:
+-0.000000 -1.000000  0.000000 -0.000000
+ 0.000000 -0.000000 -1.000000 -0.295300
+ 1.000000 -0.000000  0.000000  1.513200
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== State: J1_offset ===
+End-effector transform:
+-0.000000 -0.995004  0.099833  0.029481
+ 0.000000 -0.099833 -0.995004 -0.293825
+ 1.000000 -0.000000  0.000000  1.513200
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== State: bent_arm ===
+End-effector transform:
+ 0.891207 -0.245079  0.381688  0.897046
+ 0.000000 -0.841471 -0.540302 -0.252088
+ 0.453596  0.481521 -0.749925  0.917936
+ 0.000000  0.000000  0.000000  1.000000
+Closest pair: base_link <-> shoulder_Link
+Pair distance [m]: 0.000199997
+Nearest point A: 0.000000000 0.000000000 0.061999999
+Nearest point B: 0.000000000 0.000000000 0.062199996
+Self distance [m]: 0.000199997
+Self collision: 0
+World distance [m]: 179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368.000000000
+World collision: 0
+Self-collision: NO
+Contact pairs: 0
+
+=== Base-shoulder clearance sweep ===
+Joint range [rad]: -6.283185307 to 6.283185307
+Samples: 1441
+Minimum clearance [m]: 0.000199997
+Maximum clearance [m]: 0.000199997
+Collision samples: 0
+
+=== Wrist1-wrist2 clearance sweep ===
+Joint range [rad]: -6.283185307 to 6.283185307
+Samples: 1441
+Minimum clearance [m]: 0.000200001
+Maximum clearance [m]: 0.000200001
+Collision samples: 0
+
+=== Candidate ACM clearance ===
+State: all_zero
+Next closest pair: foreArm_Link <-> wrist2_Link
+Next clearance [m]: 0.020042042
+Collision: 0
+State: J1_offset
+Next closest pair: foreArm_Link <-> wrist2_Link
+Next clearance [m]: 0.020042042
+Collision: 0
+State: bent_arm
+Next closest pair: wrist2_Link <-> ee_link
+Next clearance [m]: 0.025999999
+Collision: 0
+
+=== Randomized collision regression ===
+First colliding sample: 2.755508 -3.136700 3.092656 0.738158 0.701538 -3.097194 
+Samples: 1000
+Raw collision states: 1000
+Filtered collision states: 140
+Filtered collision-free states: 860
+Observed retained collision pairs:
+  base_link <-> foreArm_Link
+  ee_link <-> foreArm_Link
+  ee_link <-> upperArm_Link
+  foreArm_Link <-> shoulder_Link
+  foreArm_Link <-> wrist3_Link
+  upperArm_Link <-> wrist1_Link
+  upperArm_Link <-> wrist2_Link
+  upperArm_Link <-> wrist3_Link
+PASS: 1000/1000 pair-set comparisons
+PASS: 1000/1000 candidate ACM comparisons
+PASS: Positive and negative collision samples
+
+PASS: Robot model inspection completed.
+Collision qualification remains pending.
+LCAS_RESULT T004 PASS
+LCAS_RESULT T005 PASS
+Elapsed (shared executable): 8 s
+[INFO] [1796676467.805812648] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.00233881 seconds
+[INFO] [1796676467.805912264] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796676467.805925256] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+
+=== FK-IK regression ===
+Tested: 50
+Rejected reference states: 0
+IK solved: 50
+Accurate and in bounds: 50
+Colliding IK solutions: 0
+Max position error [m]: 0.000009735
+Max orientation error [rad]: 0.000007114
+Mean IK time [ms]: 0.079123180
+Max IK time [ms]: 0.225856000
+PASS: Local FK-IK consistency regression
+LCAS_RESULT T006 PASS
+Elapsed (shared executable): 1 s
+[INFO] [1796676468.415636647] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.00256429 seconds
+[INFO] [1796676468.415741799] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796676468.415755975] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796676468.447130736] [moveit.ros_planning.planning_pipeline]: Using planning interface 'OMPL'
+[WARN] [1796676468.456892808] [moveit.ompl_planning.model_based_planning_context]: It looks like the planning volume was not specified.
+[INFO] [1796676468.457313192] [moveit.ompl_planning.model_based_planning_context]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+
+=== OMPL planning regression ===
+Planning time [ms]: 2056.36
+Waypoints: 35
+Validated states: 103
+Path length [rad]: 1.45947
+Start error [rad]: 0
+Goal error [rad]: 7.45459e-05
+PASS: OMPL geometric path regression
+No robot commands issued.
+LCAS_RESULT T007 PASS
+Elapsed (shared executable): 2 s
+[INFO] [1796676471.108048252] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.00248077 seconds
+[INFO] [1796676471.108149852] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796676471.108162204] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796676471.138869958] [moveit.ros_planning.planning_pipeline]: Using planning interface 'OMPL'
+[WARN] [1796676471.148315424] [moveit.ompl_planning.model_based_planning_context]: It looks like the planning volume was not specified.
+[INFO] [1796676471.148737376] [moveit.ompl_planning.model_based_planning_context]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+
+=== OMPL planning regression ===
+Planning time [ms]: 2015.27
+Waypoints: 35
+Validated states: 103
+Path length [rad]: 1.45941
+Start error [rad]: 0
+Goal error [rad]: 9.16757e-05
+PASS: OMPL geometric path regression
+
+=== TOTG trajectory regression ===
+Retiming computation [ms]: 18.4005
+Trajectory duration [s]: 10.4999
+Timed waypoints: 211
+Validated retimed states: 211
+Peak velocity [rad/s]: 0.1
+Peak acceleration [rad/s^2]: 0.2
+PASS: TOTG trajectory regression
+PASS: Trajectory exported to /out/trajectory.csv
+No robot commands issued.
+LCAS_RESULT T008 PASS
+Elapsed (shared executable): 3 s
+./build.log: OK
+./console.log: OK
+./environment.log: OK
+./exit-code.txt: OK
+./ik.log: OK
+./ik-params.yaml: OK
+./model-collision.log: OK
+./planning.log: OK
+./planning-params.yaml: OK
+./results.txt: OK
+./robot.srdf: OK
+./robot.urdf: OK
+./totg.log: OK
+./totg-params.yaml: OK
+./trajectory.csv: OK
+=== MoveIt regression summary ===
+LCAS_RESULT T004 PASS
+LCAS_RESULT T005 PASS
+LCAS_RESULT T006 PASS
+LCAS_RESULT T007 PASS
+LCAS_RESULT T008 PASS
+Exit code: 0
+Evidence: /home/yoonlabcobot02/Works/lcas-robotics/outputs/regression/arm64/moveit.vSWVI1Kn
