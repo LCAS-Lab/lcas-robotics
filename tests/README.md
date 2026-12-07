@@ -13,6 +13,8 @@ Use the native integrated image already built for your architecture.
 | `make test-collision` | T005 |
 | `make test-planning` | T007 |
 | `make test-totg` | T008 |
+| `make test-servo` | T009–T010 headless mock |
+| `make test-all` | T001–T010, sequential |
 
 The MoveIt backend uses a read-only repository mount, an isolated network,
 the native image ID and a disposable workspace. It launches no controllers.
@@ -21,9 +23,21 @@ Evidence is saved under outputs/regression/<arch>/moveit.* with raw logs,
 parameters, trajectory CSV (when selected), result records and SHA-256 checksums.
 The runner reports failure for an unsuccessful or incomplete required test.
 
-T009–T014 are not connected yet. No test-all target is provided until all
-functional tests are connected. The existing IK acceptance criteria are
+T011–T014 are not connected and are excluded from the functional suite.
+Servo runs the original JointJog script (copied byte-for-byte from historical
+RViz evidence) after the existing mock readiness guard. It requires network
+isolation, GenericSystem, normal Servo status, bounded motion and stop service
+success. It is headless, not a new RViz GUI qualification.
+
+Every runner invocation creates a suite.* directory under outputs/regression/<arch>
+with batch console logs, report.json, report.md and SHA256SUMS. MoveIt and
+Servo preserve detailed evidence in separate backend directories referenced
+by report.json. Batch timings include setup; shared build times are not
+reported as individual test durations. The full suite builds MoveIt and Servo
+separately. The existing IK acceptance criteria are
 unchanged; collision-free IK solutions are reported but not enforced by that
 executable. Functional tests do not establish physical robot safety or
-hard real-time performance. ARM64 and AMD64 runtime qualification of this
-new backend remains pending.
+hard real-time performance. ARM64 MoveIt backend passed at e7e30d0 (T004–T008, 15/15 evidence
+checksums). The new Servo backend and full suite still require runtime
+qualification on ARM64 and AMD64. Launch shutdown exit-code propagation,
+complete timeout management and extended experiments remain follow-up work.

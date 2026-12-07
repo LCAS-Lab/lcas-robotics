@@ -121,3 +121,12 @@ test-planning:
 
 test-totg:
 	@python3 tests/run_all.py --group totg
+
+# M1.9 headless Servo and full functional suite
+.PHONY: test-servo test-all
+
+test-servo:
+	@python3 tests/run_all.py --group servo
+
+test-all:
+	@python3 tests/run_all.py --all
