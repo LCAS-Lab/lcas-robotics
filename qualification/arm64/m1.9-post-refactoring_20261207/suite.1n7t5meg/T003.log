@@ -1,0 +1,50 @@
+make[1]: Entering directory '/home/yoonlabcobot02/Works/lcas-robotics'
+Mock candidate image: sha256:d8b9d79dd035937e5603426c94ad966d822ab7633e7ee3434aa8d19a68062bd1
+PASS: active mock plugin and 12+12 interfaces
+[INFO] [1796676789.829958773] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[INFO] [1796676789.855284336] [spawner_joint_state_broadcaster]: [92mConfigured and activated [1mjoint_state_broadcaster[0m
+[INFO] [1796676790.769647280] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+[INFO] [1796676792.807095048] [spawner_joint_trajectory_controller]: [94mLoaded [1mjoint_trajectory_controller[0m
+[INFO] [1796676792.835844779] [spawner_joint_trajectory_controller]: [92mConfigured and activated [1mjoint_trajectory_controller[0m
+PASS: joint state [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS: active mock plugin and 12+12 interfaces
+PASS: trajectory action SUCCEEDED, error_code=0
+PASS: joint state [0.1, 0.0, 0.0, 0.0, 0.0, 0.0]
+PASS: mock functional regression; no physical robot qualification
+[WARN] [1796676789.077540751] [controller_manager]: [Deprecated] Passing the robot description parameter directly to the control_manager node is deprecated. Use '~/robot_description' topic from 'robot_state_publisher' instead.
+[INFO] [1796676789.077979472] [resource_manager]: Loading hardware 'auboHardwareInterface' 
+[INFO] [1796676789.078562257] [resource_manager]: Initialize hardware 'auboHardwareInterface' 
+[INFO] [1796676789.078645778] [resource_manager]: Successful initialization of hardware 'auboHardwareInterface'
+[INFO] [1796676789.078735154] [resource_manager]: 'configure' hardware 'auboHardwareInterface' 
+[INFO] [1796676789.078755346] [resource_manager]: Successful 'configure' of hardware 'auboHardwareInterface'
+[INFO] [1796676789.078770930] [resource_manager]: 'activate' hardware 'auboHardwareInterface' 
+[INFO] [1796676789.078780562] [resource_manager]: Successful 'activate' of hardware 'auboHardwareInterface'
+[WARN] [1796676789.083926430] [controller_manager]: Could not enable FIFO RT scheduling policy
+[INFO] [1796676789.789213271] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[INFO] [1796676789.831255992] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[INFO] [1796676789.831584217] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[INFO] [1796676792.778081892] [controller_manager]: Loading controller 'joint_trajectory_controller'
+[WARN] [1796676792.799516502] [joint_trajectory_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[INFO] [1796676792.809490797] [controller_manager]: Configuring controller 'joint_trajectory_controller'
+[INFO] [1796676792.810017551] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[INFO] [1796676792.810135503] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+[INFO] [1796676792.810227055] [joint_trajectory_controller]: Using 'splines' interpolation method.
+[INFO] [1796676792.812101715] [joint_trajectory_controller]: Controller state will be published at 100.00 Hz.
+[INFO] [1796676792.816187645] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [1796676793.318782960] [joint_trajectory_controller]: Received new action goal
+[INFO] [1796676793.318993200] [joint_trajectory_controller]: Accepted new action goal
+[INFO] [1796676797.329235305] [joint_trajectory_controller]: Goal reached, success!
+[INFO] [1796676797.381730917] [rclcpp]: signal_handler(signum=15)
+[INFO] [1796676797.381975525] [controller_manager]: Shutdown request received....
+[INFO] [1796676797.382098949] [controller_manager]: Shutting down all controllers in the controller manager.
+[INFO] [1796676797.382152550] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[INFO] [1796676797.382213606] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+[INFO] [1796676797.382265798] [controller_manager]: Deactivating controller 'joint_trajectory_controller'
+[INFO] [1796676797.382324070] [controller_manager]: Shutting down controller 'joint_trajectory_controller'
+[INFO] [1796676797.382377446] [resource_manager]: 'deactivate' hardware 'auboHardwareInterface' 
+[INFO] [1796676797.382412870] [resource_manager]: Successful 'deactivate' of hardware 'auboHardwareInterface'
+[INFO] [1796676797.382431078] [resource_manager]: 'shutdown' hardware 'auboHardwareInterface' 
+[INFO] [1796676797.382447430] [resource_manager]: Successful 'shutdown' of hardware 'auboHardwareInterface'
+[INFO] [1796676797.382460998] [controller_manager]: Shutting down the controller manager.
+
+make[1]: Leaving directory '/home/yoonlabcobot02/Works/lcas-robotics'

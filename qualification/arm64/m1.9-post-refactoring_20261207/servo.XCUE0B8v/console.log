@@ -1,0 +1,23 @@
+Starting >>> lcas_aubo_i10_moveit_config
+Finished <<< lcas_aubo_i10_moveit_config [19.8s]
+
+Summary: 1 package finished [20.4s]
+PASS: Service available: start_servo
+PASS: Service available: stop_servo
+LCAS_RESULT T009 PASS
+PASS: Isolated mock hardware
+Initial joints [deg]: [  0.         -17.18873385  57.29577951  11.4591559   57.29577951
+   0.        ]
+Watch the robot in RViz...
+
+=== RViz Joint Motion ===
+Final joints [deg]: [  9.55001112 -17.18873385  57.29577951  11.4591559   57.29577951
+   0.        ]
+Joint displacement [deg]: [ 9.55001112e+00 -3.18055468e-15  0.00000000e+00  7.95138670e-15
+  0.00000000e+00  0.00000000e+00]
+J1 rotation [deg]: 9.550011123319882
+Residual motion [rad]: 0.0
+Servo statuses: [0]
+PASS: RViz joint motion demonstration
+Servo stop: True
+LCAS_RESULT T010 PASS
