@@ -1,0 +1,36 @@
+Starting >>> lcas_aubo_i10_moveit_config
+Finished <<< lcas_aubo_i10_moveit_config [6.82s]
+
+Summary: 1 package finished [7.01s]
+PASS: Service available: start_servo
+PASS: Service available: stop_servo
+LCAS_RESULT T009 PASS
+PASS: Isolated mock hardware
+Initial joints [deg]: [  0.         -17.18873385  57.29577951  11.4591559   57.29577951
+   0.        ]
+Watch the robot in RViz...
+
+=== RViz Joint Motion ===
+Final joints [deg]: [  9.55181964 -17.18873385  57.29577951  11.4591559   57.29577951
+   0.        ]
+Joint displacement [deg]: [ 9.55181964e+00 -3.18055468e-15  0.00000000e+00  0.00000000e+00
+  0.00000000e+00  0.00000000e+00]
+J1 rotation [deg]: 9.55181963612558
+Residual motion [rad]: 0.0
+Servo statuses: [0]
+PASS: RViz joint motion demonstration
+Servo stop: True
+LCAS_RESULT T010 PASS
+./build.log: OK
+./console.log: OK
+./environment.log: OK
+./exit-code.txt: OK
+./joint-jog.log: OK
+./launch.log: OK
+./results.txt: OK
+./services.log: OK
+=== Servo regression summary ===
+LCAS_RESULT T009 PASS
+LCAS_RESULT T010 PASS
+Exit code: 0
+Evidence: /home/yoonlabhome/Works/lcas-robotics/outputs/regression/amd64/servo.IqnnTf0e

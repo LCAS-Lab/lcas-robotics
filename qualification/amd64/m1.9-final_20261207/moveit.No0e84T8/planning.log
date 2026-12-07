@@ -1,0 +1,16 @@
+[INFO] [1796679441.766079484] [moveit_rdf_loader.rdf_loader]: Loaded robot model in 0.000938148 seconds
+[INFO] [1796679441.766107389] [moveit_robot_model.robot_model]: Loading robot model 'aubo_robot'...
+[INFO] [1796679441.766111858] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint
+[INFO] [1796679441.778118736] [moveit.ros_planning.planning_pipeline]: Using planning interface 'OMPL'
+[WARN] [1796679441.781811131] [moveit.ompl_planning.model_based_planning_context]: It looks like the planning volume was not specified.
+[INFO] [1796679441.781935635] [moveit.ompl_planning.model_based_planning_context]: Planner configuration 'manipulator[RRTConnectkConfigDefault]' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+
+=== OMPL planning regression ===
+Planning time [ms]: 479.203
+Waypoints: 35
+Validated states: 103
+Path length [rad]: 1.45947
+Start error [rad]: 0
+Goal error [rad]: 8.99362e-05
+PASS: OMPL geometric path regression
+No robot commands issued.
