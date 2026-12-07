@@ -12,10 +12,12 @@
 - M1.0: Baseline inventory and documentation — PASS.
 - M1.1: Integrated Docker image — PASS.
 - M1.2: Integrated functional regression — PASS.
-- M1.3: AUBO i10 MoveIt configuration — Next.
-- M1.4: OMPL motion planning.
+- M1.3: FK, IK and collision regression — PASS.
+- M1.4a: OMPL geometric planning — PASS.
+- M1.4b: Standalone TOTG and CSV export — PASS.
 - M1.5: Mock trajectory execution and RViz.
-- M1.6: MoveIt Servo and online control investigation.
+- M1.6: Mock MoveIt Servo — PASS.
+- M1.7: Repository consolidation — regression pending.
 
 ## Future research milestones
 

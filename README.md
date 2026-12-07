@@ -2,7 +2,7 @@
 
 Modular robotics research platform integrating ROS 2, NVIDIA Isaac ROS, MoveIt 2, robot hardware, simulation, perception, and advanced motion control.
 
-**Status: M0 — development backbone.** No integrated Docker image, GPU runtime, or physical robot operation has been qualified yet. The previously qualified AUBO driver environment remains independent.
+**Status: M1 — consolidated software baseline candidate.** Mock hardware, MoveIt, OMPL, TOTG and Servo qualified. Physical MoveIt integration pending.
 
 ## Architecture
 
