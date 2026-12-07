@@ -1,3 +1,5 @@
+#include <iomanip>
+#include <moveit/trajectory_processing/time_optimal_trajectory_generation.h>
 #include <rclcpp/rclcpp.hpp>
 #include <moveit/robot_model_loader/robot_model_loader.h>
 #include <moveit/planning_scene/planning_scene.h>
@@ -200,6 +202,215 @@ int main(int argc, char** argv)
         std::cout << "Start error [rad]: " << start_error << "\n";
         std::cout << "Goal error [rad]: " << goal_error << "\n";
         std::cout << "PASS: OMPL geometric path regression\n";
+
+        bool retime = false;
+        node->get_parameter_or("retime", retime, false);
+
+        if (retime)
+        {
+            constexpr double velocity_scale = 0.2;
+            constexpr double acceleration_scale = 0.2;
+
+            // Verify that YAML limits reached the RobotModel.
+            for (const auto& name : names)
+            {
+                const auto& bounds = model->getVariableBounds(name);
+
+                require(bounds.velocity_bounded_,
+                        "Missing velocity limit: " + name);
+
+                require(bounds.acceleration_bounded_,
+                        "Missing acceleration limit: " + name);
+
+                require(std::abs(bounds.max_velocity_ - 0.5) < 1e-9,
+                        "Incorrect velocity limit: " + name);
+
+                require(std::abs(bounds.max_acceleration_ - 1.0) < 1e-9,
+                        "Incorrect acceleration limit: " + name);
+            }
+
+            auto& timed = *response.trajectory_;
+
+            // Path tolerance [rad], resample dt [s],
+            // minimum angle change [rad].
+            trajectory_processing::TimeOptimalTrajectoryGeneration
+                totg(0.001, 0.05, 0.0001);
+
+            const auto t1 = std::chrono::steady_clock::now();
+
+            require(
+                totg.computeTimeStamps(
+                    timed, velocity_scale, acceleration_scale),
+                "TOTG failed");
+
+            const double retime_ms =
+                std::chrono::duration<double, std::milli>(
+                    std::chrono::steady_clock::now() - t1
+                ).count();
+
+            require(timed.getWayPointCount() >= 2,
+                    "Insufficient timed waypoints");
+
+            double prev_time = -1.0;
+            double peak_velocity = 0.0;
+            double peak_acceleration = 0.0;
+            std::size_t checked_before = checked;
+
+            for (std::size_t i = 0;
+                 i < timed.getWayPointCount(); ++i)
+            {
+                const auto& waypoint = timed.getWayPoint(i);
+
+                const double t =
+                    timed.getWayPointDurationFromStart(i);
+
+                require(std::isfinite(t), "Nonfinite timestamp");
+                require(t > prev_time, "Nonmonotonic timestamp");
+
+                if (i == 0)
+                    require(std::abs(t) < 1e-9,
+                            "Initial timestamp is not zero");
+
+                prev_time = t;
+
+                require(waypoint.hasVelocities(),
+                        "Missing trajectory velocities");
+
+                require(waypoint.hasAccelerations(),
+                        "Missing trajectory accelerations");
+
+                for (const auto& name : names)
+                {
+                    const double v = std::abs(
+                        waypoint.getVariableVelocity(name));
+
+                    const double a = std::abs(
+                        waypoint.getVariableAcceleration(name));
+
+                    require(std::isfinite(v) && std::isfinite(a),
+                            "Nonfinite trajectory derivative");
+
+                    peak_velocity = std::max(peak_velocity, v);
+                    peak_acceleration = std::max(peak_acceleration, a);
+
+                    require(v <= 0.1 + 1e-6,
+                            "Velocity limit exceeded: " + name);
+
+                    require(a <= 0.2 + 1e-6,
+                            "Acceleration limit exceeded: " + name);
+                }
+
+                probe = waypoint;
+                validate();
+
+                if (i > 0)
+                {
+                    const auto& previous = timed.getWayPoint(i - 1);
+
+                    double delta = 0.0;
+
+                    for (const auto& name : names)
+                        delta = std::max(delta, std::abs(
+                            waypoint.getVariablePosition(name) -
+                            previous.getVariablePosition(name)));
+
+                    const int steps = std::max(
+                        1, int(std::ceil(delta / 0.01)));
+
+                    for (int k = 1; k < steps; ++k)
+                    {
+                        previous.interpolate(
+                            waypoint, double(k) / steps, probe);
+
+                        validate();
+                    }
+                }
+            }
+
+            for (const auto& name : names)
+            {
+                require(std::abs(
+                    timed.getFirstWayPoint().getVariablePosition(name) -
+                    start.getVariablePosition(name)) <= 1e-6,
+                    "Retimed start mismatch");
+
+                require(std::abs(
+                    timed.getLastWayPoint().getVariablePosition(name) -
+                    goal.getVariablePosition(name)) <= 1.1e-4,
+                    "Retimed goal mismatch");
+
+                require(std::abs(
+                    timed.getFirstWayPoint().getVariableVelocity(name))
+                    <= 1e-6, "Nonzero initial velocity");
+
+                require(std::abs(
+                    timed.getLastWayPoint().getVariableVelocity(name))
+                    <= 1e-6, "Nonzero final velocity");
+            }
+
+            std::cout << "\n=== TOTG trajectory regression ===\n";
+            std::cout << "Retiming computation [ms]: "
+                      << retime_ms << "\n";
+            std::cout << "Trajectory duration [s]: "
+                      << prev_time << "\n";
+            std::cout << "Timed waypoints: "
+                      << timed.getWayPointCount() << "\n";
+            std::cout << "Validated retimed states: "
+                      << checked - checked_before << "\n";
+            std::cout << "Peak velocity [rad/s]: "
+                      << peak_velocity << "\n";
+            std::cout << "Peak acceleration [rad/s^2]: "
+                      << peak_acceleration << "\n";
+            std::cout << "PASS: TOTG trajectory regression\n";
+
+            std::string csv_path;
+            node->get_parameter_or(
+                "trajectory_csv", csv_path, std::string(""));
+
+            if (!csv_path.empty())
+            {
+                std::ofstream csv(csv_path);
+
+                require(bool(csv), "Cannot open trajectory CSV");
+
+                csv << std::setprecision(17);
+                csv << "t_s";
+
+                for (const auto& prefix : {"q_", "qd_", "qdd_"})
+                    for (const auto& name : names)
+                        csv << "," << prefix << name;
+
+                csv << "\n";
+
+                for (std::size_t i = 0;
+                     i < timed.getWayPointCount(); ++i)
+                {
+                    const auto& wp = timed.getWayPoint(i);
+
+                    csv << timed.getWayPointDurationFromStart(i);
+
+                    for (const auto& name : names)
+                        csv << "," << wp.getVariablePosition(name);
+
+                    for (const auto& name : names)
+                        csv << "," << wp.getVariableVelocity(name);
+
+                    for (const auto& name : names)
+                        csv << "," << wp.getVariableAcceleration(name);
+
+                    csv << "\n";
+                }
+
+                csv.close();
+                require(bool(csv), "CSV write failed");
+
+                std::cout << "PASS: Trajectory exported to "
+                          << csv_path << "\n";
+            }
+
+
+        }
+
         std::cout << "No robot commands issued.\n";
     }
     catch (const std::exception& e)
