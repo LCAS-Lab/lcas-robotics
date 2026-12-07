@@ -4,7 +4,7 @@ SHELL := /bin/bash
 
 help:
 	@printf '%s\n' 'LCAS Robotics — M1 integration' \
-	  '  make check        Syntax-check local scripts (no Docker)' \
+	  '  make check        Syntax-check local and test scripts (no Docker)' \
 	  '  make host-check   Read-only Linux / Jetson host inventory' \
 	  '  make setup-host   Install pinned Python host tools into user venv' \
 	  '  make fetch-isaac  Fetch pinned NVIDIA build tooling' \
@@ -21,10 +21,12 @@ help:
 	  '  make integrated-image Build AUBO on Isaac ROS foundation' \
 	  '  make integrated-verify Verify AUBO, MoveIt and CUDA' \
 	  '  make integrated-test-mock Run integrated mock regression' \
-	  '  make integrated-shell Open integrated development shell'
+	  '  make integrated-shell Open integrated development shell' \
+	  '  make test-list    List regression tests' \
+	  '  make test-all     Run all functional mock regressions'
 
 check:
-	@for f in scripts/*.sh; do bash -n "$$f" || exit; done
+	@for f in scripts/*.sh tests/*/*.sh; do bash -n "$$f" || exit; done
 	@echo 'Shell syntax checks passed (not a runtime qualification).'
 
 host-check:
@@ -69,7 +71,7 @@ setup-host:
 
 .PHONY: aubo-test-mock
 aubo-test-mock:
-	@bash scripts/aubo-test-mock.sh
+	@bash tests/mock/run.sh
 
 .PHONY: integrated-image
 
@@ -82,7 +84,7 @@ integrated-verify:
 	@bash scripts/docker.sh integrated-verify
 
 integrated-test-mock:
-	@bash scripts/aubo-test-mock.sh integrated
+	@bash tests/mock/run.sh integrated
 
 integrated-shell:
 	@bash scripts/docker.sh integrated-shell

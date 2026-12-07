@@ -9,7 +9,7 @@ find_package(rclcpp REQUIRED)
 find_package(moveit_core REQUIRED)
 find_package(moveit_ros_planning REQUIRED)
 
-add_executable(inspect_model src/inspect_model.cpp)
+add_executable(inspect_model test/inspect_model.cpp)
 
 ament_target_dependencies(inspect_model
   rclcpp
@@ -26,7 +26,7 @@ install(DIRECTORY config launch rviz
 )
 
 
-add_executable(test_ik src/test_ik.cpp)
+add_executable(test_ik test/test_ik.cpp)
 
 ament_target_dependencies(test_ik
   rclcpp
@@ -39,7 +39,7 @@ install(TARGETS test_ik
 )
 
 
-add_executable(test_planning src/test_planning.cpp)
+add_executable(test_planning test/test_planning.cpp)
 
 ament_target_dependencies(test_planning
   rclcpp

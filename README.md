@@ -45,6 +45,12 @@ Later, `make fetch-vendor` retrieves the pinned AUBO source without building or 
 
 Public repository: do not commit SDK binaries, credentials, private research, or raw experimental data. Review third-party licensing before redistribution. No project-wide license is selected at this stage.
 
+## Functional regression
+
+With the native integrated candidate image available, run `make test-list`
+and `make test-all`. See [test organization and commands](tests/README.md).
+The functional suite is mock-only; physical integration is not part of it.
+
 ## Independent AUBO baseline
 
 See [AUBO baseline reproduction](baselines/aubo-humble-arm64/README.md). The December 2 image and the December 3 legacy driver qualification are distinct. The new standalone build uses a candidate tag and does not replace the original image. Run `make aubo-inspect` to check the historical image identity. For a fresh build, run `make fetch-vendor`, provide the checksum-verified SDK archive, then `make aubo-image` and `make aubo-verify`. No robot motion is performed by these targets.

@@ -3,6 +3,20 @@
 M1.9 connects the existing tests without changing numerical acceptance criteria.
 Use the native integrated image already built for your architecture.
 
+## Source ownership
+
+- `tests/mock/`: standalone/integrated mock trajectory wrapper and Python test.
+- `tests/moveit/`: numerical regression orchestration; C++ sources live in
+  `lcas_ws/src/lcas_aubo_i10_moveit_config/test/` (built by colcon).
+- `tests/servo/`: headless Servo orchestration and JointJog regression.
+- `scripts/`: infrastructure, including the compatibility mock entrypoint.
+- The ROS package's `scripts/verify_mock.py` is a runtime startup guard,
+  not a test-only script; `keyboard_servo.py` is a runtime demo.
+- `experiments/servo/`: research analysis (not a default regression).
+- `qualification/`: preserved, reviewed evidence; `outputs/`: generated output.
+
+## Commands
+
 | Command | Tests |
 | --- | --- |
 | `make test-list` | Registry and implementation status |
@@ -38,6 +52,7 @@ separately. The existing IK acceptance criteria are
 unchanged; collision-free IK solutions are reported but not enforced by that
 executable. Functional tests do not establish physical robot safety or
 hard real-time performance. ARM64 MoveIt backend passed at e7e30d0 (T004–T008, 15/15 evidence
-checksums). The new Servo backend and full suite still require runtime
-qualification on ARM64 and AMD64. Launch shutdown exit-code propagation,
+checksums). The full functional suite passed on ARM64 at 7cb9cd5 (10/10, 101.341 s,
+clean working tree), preserved in qualification/arm64/m1.9-unified_20261207.
+The source relocation requires requalification on ARM64 and AMD64. Launch shutdown exit-code propagation,
 complete timeout management and extended experiments remain follow-up work.

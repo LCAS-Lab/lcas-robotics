@@ -9,6 +9,10 @@ robotics research and education using MoveIt 2 C++ APIs.
 
 ## Examples
 
+The C++ regression sources are in this package's `test/` directory.
+Executable names and build/install behavior are unchanged. Run the automated
+suite from the repository root with `make test-moveit`.
+
 | Source | Function | Status |
 |---|---|---|
 | inspect_model.cpp | URDF/SRDF loading | PASS |

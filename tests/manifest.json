@@ -1,7 +1,10 @@
 {
   "schema_version": 1,
   "suite": "LCAS Robotics",
-  "architectures": ["arm64", "amd64"],
+  "architectures": [
+    "arm64",
+    "amd64"
+  ],
   "default_profile": "functional",
   "safety": {
     "network": "none",
@@ -32,7 +35,8 @@
       "group": "mock",
       "profile": "functional",
       "backend": "docker",
-      "entrypoint": "make integrated-test-mock"
+      "entrypoint": "make integrated-test-mock",
+      "source": "tests/mock/aubo-test-mock.py"
     },
     {
       "id": "T004",
@@ -40,7 +44,8 @@
       "group": "kinematics",
       "profile": "functional",
       "backend": "moveit",
-      "entrypoint": "inspect_model"
+      "entrypoint": "inspect_model",
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/test/inspect_model.cpp"
     },
     {
       "id": "T005",
@@ -48,7 +53,8 @@
       "group": "collision",
       "profile": "functional",
       "backend": "moveit",
-      "entrypoint": "inspect_model"
+      "entrypoint": "inspect_model",
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/test/inspect_model.cpp"
     },
     {
       "id": "T006",
@@ -56,7 +62,8 @@
       "group": "kinematics",
       "profile": "functional",
       "backend": "moveit",
-      "entrypoint": "test_ik"
+      "entrypoint": "test_ik",
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/test/test_ik.cpp"
     },
     {
       "id": "T007",
@@ -65,7 +72,8 @@
       "profile": "functional",
       "backend": "moveit",
       "entrypoint": "test_planning",
-      "retime": false
+      "retime": false,
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/test/test_planning.cpp"
     },
     {
       "id": "T008",
@@ -74,7 +82,8 @@
       "profile": "functional",
       "backend": "moveit",
       "entrypoint": "test_planning",
-      "retime": true
+      "retime": true,
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/test/test_planning.cpp"
     },
     {
       "id": "T009",
@@ -82,7 +91,8 @@
       "group": "servo",
       "profile": "functional",
       "backend": "servo",
-      "entrypoint": "verify_mock.py"
+      "entrypoint": "verify_mock.py",
+      "source": "lcas_ws/src/lcas_aubo_i10_moveit_config/scripts/verify_mock.py"
     },
     {
       "id": "T010",
@@ -90,7 +100,8 @@
       "group": "servo",
       "profile": "functional",
       "backend": "servo",
-      "entrypoint": "joint_demo.py"
+      "entrypoint": "joint_demo.py",
+      "source": "tests/servo/joint_demo.py"
     },
     {
       "id": "T011",
